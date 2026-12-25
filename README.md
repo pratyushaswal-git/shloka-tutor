@@ -1,0 +1,21 @@
+# Shloka Tutor
+
+Learn shlokas by heart. Listen to a verse, recite it from memory, and see which words you missed or changed.
+Built for the Sarvam Year-End Hackathon, "Learn a New Skill" track.
+
+## Sarvam products used
+
+- **Bulbul** (`bulbul:v3`) reads the verse aloud.
+- **Saaras** (`saaras:v4`, verbatim) writes down what you recited, in Hindi or Sanskrit.
+
+It checks words, not pronunciation: vowel length and similar sounds are not judged.
+
+## Setup
+
+Needs Node.js 24 or later and a Sarvam API key.
+
+1. `npm install`
+2. Copy `.env.example` to `.env` and add your key.
+3. `npm run dev`, then open http://localhost:3000
+
+`npm test` runs the word-comparison tests. They need no key.

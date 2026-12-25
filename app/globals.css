@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-verse: var(--font-devanagari), serif;
+}
+
+body {
+  background: #fdf8ef;
+  color: #2b1d14;
+  font-family: system-ui, sans-serif;
+}
