@@ -83,7 +83,7 @@ export const books: Book[] = [
     id: "gita",
     title: "Bhagavad Gita",
     original: "भगवद्गीता",
-    about: "Krishna’s teaching to Arjuna",
+    about: "Well-known shlokas from Krishna’s teaching to Arjuna",
     unit: "shlokas",
     source: {
       name: "Sanskrit Wikisource",
