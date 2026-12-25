@@ -5,7 +5,7 @@ Built for the Sarvam Year-End Hackathon, "Learn a New Skill" track.
 
 ## Sarvam products used
 
-- **Bulbul** (`bulbul:v3`) reads the verse aloud.
+- **Bulbul** (`bulbul:v3`) reads the verse aloud. The audio is made once by `npm run audio` and saved in `public/audio`.
 - **Saaras** (`saaras:v4`, verbatim) writes down what you recited, in Hindi or Sanskrit.
 
 It checks words, not pronunciation: vowel length and similar sounds are not judged.
@@ -18,4 +18,4 @@ Needs Node.js 24 or later and a Sarvam API key.
 2. Copy `.env.example` to `.env` and add your key.
 3. `npm run dev`, then open http://localhost:3000
 
-`npm test` runs the word-comparison tests. They need no key.
+`npm test` runs the tests. They need no key. After adding a verse to `lib/verses.ts`, run `npm run audio`.

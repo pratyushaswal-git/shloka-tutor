@@ -54,7 +54,7 @@ export function Tutor() {
       return;
     }
     const chunks: Blob[] = [];
-    const current = new MediaRecorder(stream);
+    const current = new MediaRecorder(stream, { audioBitsPerSecond: 64_000 });
     const timer = setTimeout(() => current.stop(), MAX_MS);
     current.ondataavailable = (e) => chunks.push(e.data);
     current.onstop = () => {
@@ -112,7 +112,7 @@ export function Tutor() {
             : verse.lines.map((line) => <p key={line}>{line}</p>)}
       </section>
 
-      <audio ref={player} controls preload="none" className="w-full" src={`/api/speak?verse=${verse.id}`} aria-label="Listen to the verse" />
+      <audio ref={player} controls preload="none" className="w-full" src={`/audio/${verse.id}.mp3`} aria-label="Listen to the verse" />
 
       <div className="flex items-center gap-4">
         <button
@@ -133,6 +133,7 @@ export function Tutor() {
         {result && (
           <>
             <p className="font-medium">{correct} of {words.length} words right</p>
+            <p className="text-stone-600">Saaras heard: <span lang="sa" className="font-verse">{result.transcript}</span></p>
             {result.extra.length > 0 && <p className="text-stone-600">Extra words: {result.extra.join(", ")}</p>}
           </>
         )}
