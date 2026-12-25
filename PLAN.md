@@ -1,7 +1,7 @@
 # Build plan
 
 **Goal:** help someone learn the Vishnu Sahasranamam and the Hanuman Chalisa by heart, using their voice.
-**Priority from 25 Dec:** the Vishnu Sahasranamam is the main text. The Chalisa stays as the second.
+**Order in the app:** Hanuman Chalisa, Vishnu Sahasranamam, Bhagavad Gita.
 **Rule:** finish, check and push one phase before starting the next.
 
 ## Phase 0: Foundation (25 Dec) ✅
@@ -41,24 +41,28 @@
 **Done when:** you can leave, come back, and carry on with the verses you find hard.
 
 ## Phase 4: Vishnu Sahasranamam (26 Dec)
-- [ ] All 108 shlokas of names, from Sanskrit Wikisource (CC BY-SA 4.0), credited in the app and README
+- [x] All 108 shlokas of names, from Sanskrit Wikisource (CC BY-SA 4.0), credited in the app and README
 - [ ] Text compared with the PDF or book Pratyush uses, and differences decided by him
-- [ ] Audio for every shloka, checked by Saaras and then by ear
-- [ ] Checker tuned for its long joined Sanskrit words
-- [ ] It opens first in the app
-- [ ] Recited by a real person
+- [x] Audio for every shloka, checked by Saaras
+- [ ] The recordings checked by ear (the 20 riskiest of all 152 are done)
+- [x] Checker tuned for its long joined Sanskrit words
+- [x] Recited by a real person (shlokas 1 to 5)
 
 **Done when:** a person recites shlokas 1 to 5 on the live link, and a skipped name is caught.
 
 ## Phase 5: Know the names (27 Dec)
-- [ ] Shlokas 1 to 10 split into their separate names, each with a short meaning in Hindi and English
-- [ ] Those meanings checked by a person
-- [ ] Results say which names were missed
+- [x] Shlokas 1 to 10 split into their separate names, each with a short meaning in Hindi and English
+- [x] Those meanings checked by a person
+- [x] Results say which names were missed
 
 **Done when:** a learner can see each name in a shloka and what it means.
 
+## Added: Bhagavad Gita (25 Dec)
+- [x] 11 more well-known shlokas, 12 in all, with audio checked by Saaras (kept back until the next line is done)
+- [ ] Their meanings checked by a person
+
 ## Phase 6: Polish (28 Dec)
-- [ ] Visual design, phone first
+- [x] Visual design, phone first (built 25 Dec, not yet tried on a real phone)
 - [ ] Tested with real background noise
 - [ ] Clear messages for no microphone, silence and a lost connection
 - [ ] Tried by 3 to 5 people, and their biggest problems fixed

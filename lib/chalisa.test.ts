@@ -4,7 +4,7 @@ import { compare } from "./compare.ts";
 import { toScript } from "./script.ts";
 import { books } from "./verses.ts";
 
-const chalisa = books[0].verses;
+const chalisa = books.find((b) => b.title === "Hanuman Chalisa")!.verses;
 
 test("has 2 opening dohas, 40 chaupais and 1 closing doha", () => {
   assert.equal(chalisa.length, 43);

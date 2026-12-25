@@ -11,6 +11,10 @@ const force = process.argv.includes("--force");
 
 /** Respelled for the voice only, where it stumbles on the real spelling. The app still shows the real text. */
 const spoken: Record<string, string> = {
+  "vishnu-sahasranamam-43": "रामो, विरामो, विरजो, मार्गो, नेयो, नयो, अनयः। वीरः, शक्तिमतां श्रेष्ठो, धर्मो, धर्मविदुत्तमः",
+  "vishnu-sahasranamam-60": "भगवान् भगहाआनन्दी वनमाली हलायुधः। आदित्यो ज्योतिरादित्यः सहिष्णुर्गतिसत्तमः",
+  "vishnu-sahasranamam-64": "अनिवर्ती निवृत्तात्मा संक्षेप्ता क्षेमकृच्छिवः। श्रीवत्सवक्षाः श्रीवासः श्रीपतिः श्रीमतां वरः",
+  "vishnu-sahasranamam-98": "अक्रूरः पेशलो दक्षो दक्षिणः क्षमिणां वरः। विद्वत्तमो वीतभयः पुण्यश्रवणकीर्तनः",
   "hanuman-chalisa-12": "रघुपति कीन् ही बहु त बड़ाई। तुम मम प्रिय भरतहि सम भाई",
 };
 

@@ -49,7 +49,7 @@ async function explain(verse: Verse, language: Language) {
     messages: [
       { role: "system", content: instructions[language] },
       ...examples[language].map(([role, content]) => ({ role, content })),
-      { role: "user", content: question(verse.meaning[language], verse.words.map((w) => [w.word, w[language]])) },
+      { role: "user", content: question(verse.meaning![language], verse.words.map((w) => [w.word, w[language]])) },
     ],
   });
   const { finish_reason, message } = response.choices[0];
@@ -60,10 +60,11 @@ async function explain(verse: Verse, language: Language) {
   return text;
 }
 
-const jobs = verses.flatMap((verse) => (["hi", "en"] as const).map((language) => ({ verse, language })));
+const explained = verses.filter((v) => v.meaning);
+const jobs = explained.flatMap((verse) => (["hi", "en"] as const).map((language) => ({ verse, language })));
 
 function save() {
-  const ordered = Object.fromEntries(verses.map((v) => [v.id, { hi: saved[v.id]?.hi, en: saved[v.id]?.en }]));
+  const ordered = Object.fromEntries(explained.map((v) => [v.id, { hi: saved[v.id]?.hi, en: saved[v.id]?.en }]));
   writeFileSync(FILE, JSON.stringify(ordered, null, 2) + "\n");
 }
 

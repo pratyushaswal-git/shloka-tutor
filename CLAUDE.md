@@ -27,16 +27,143 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 ## Session Log
 
+### Session 8 (built 25 Dec 2026): visual design
+
+**Scope:** the look of the app, phone first. Nothing pushed.
+
+**Changes**
+- A mala shows progress, one bead per verse (`app/mala.tsx`): yellow is learnt, a yellow ring is practise. 108 beads for the 108 shlokas.
+- Each text has its own colours in `app/globals.css`: sindoor for the Chalisa, dark blue for the Sahasranamam, peacock green for the Gita.
+- Verses are set in Tiro Devanagari Sanskrit and Tiro Tamil; everything else in Anek Devanagari.
+- Listen and Recite stay at the bottom of the screen. Recite fills up to show the 28 seconds left.
+- A missed or changed word says so under the word itself.
+- A lost connection now says what to do. Before, it showed the browser's own "Failed to fetch".
+- After Pratyush looked at it on a laptop: the full name of each text is shown, the verse table opens from an "All 43 verses" button,
+  and buttons show the hand pointer.
+- Recite is now in the text's own colour, not yellow. In the verse table every circle has an outline, and learnt ones are filled.
+  Yellow is used only on the beads and the practise button.
+
+**Verified** (browser at phone sizes, not a real phone)
+- All 163 verses in 3 scripts at 320 px: nothing runs off the side. Very long words break across lines without a hyphen.
+- A recording with one name left out, then a full one, through the real Saaras check.
+- Messages for a blocked microphone and a lost connection, both simulated.
+- Contrast measured in all three texts: button and table text at least 6.3 to 1, outlines at least 3.3 to 1.
+- Pratyush looked at it on a laptop and asked for the changes above. They have not yet seen the last colour changes.
+
+**Open**
+- Try it on a real iPhone and Android phone.
+- The Gita screen was not looked at after the last colour changes, only measured.
+
+**Where things stand (early 26 Dec)**
+- Phase 3 went out at 12:09 AM as c57ba3f. The live checker marked a saved recording of chaupai 40 fully right.
+- Local branch `ready-to-push`: the Sahasranamam, the names and the new design, on top of c57ba3f.
+- Local branch `gita-waiting`: the same, plus the 11 new Gita shlokas, waiting for their meanings to be approved.
+- `backup-dec-25` is a full copy from before the move. `phase-4` and `phase-4-ready` are older snapshots. Push none of these three.
+
+**Next (26 Dec)**
+1. Push `ready-to-push` to `main` when Pratyush says so, then check the live site.
+2. Leaderboard answers and the X posts, sent before 8 PM.
+3. Then background noise, and 3 to 5 people trying it on their own phones.
+
+### Session 7 (built 25 Dec 2026): Gita shlokas, Chalisa first
+
+The 11 new shlokas are on the local branch `gita-waiting` until their meanings are approved. Only 2.47 is published.
+
+**Scope:** requests from Pratyush after their voice test.
+
+**Changes**
+- Order in the app: Chalisa, Sahasranamam, Gita. It opens on Chaupai 1.
+- 11 more Gita shlokas (2.23, 2.48, 2.62, 2.63, 3.21, 4.7, 4.8, 6.5, 9.22, 9.26, 18.66), 12 of the 700.
+- Text from Sanskrit Wikisource (`lib/gita.json`), credited in the app and README.
+
+**Verified**
+- 11 texts were compared with a second Wikisource copy: 10 match, and 2.63 differs only by a typing slip there. 18.66 has one source.
+- Leaving out any word is noticed. Saaras heard every word in each saved recording.
+
+**Open**
+- Pratyush to check the 11 new meanings (`GITA_TO_CHECK.md`, kept out of git). Do not publish them before that.
+- 105B explanations for these are hidden: they only repeated the meaning, and some changed who is speaking.
+- Nobody has recited these or listened to the recordings yet.
+
+### Session 6 (built 25 Dec 2026): a better voice
+
+**Scope:** replace the Bulbul v3 recordings, which Pratyush found poorly pronounced.
+
+**Changes**
+- All 152 recordings remade with `bulbul:v4-flash`, voice `ishita_hi_devotional`. Pratyush chose it from samples of 3 verses.
+- Shlokas 43, 60, 64, 98 and Chalisa 12 are respelled for the voice only (`spoken` in `scripts/make-audio.ts`). The app shows the real text.
+- The old recordings are in `voice-samples/backup-bulbul-v3`, on this computer only (not in git).
+
+**Verified**
+- Saaras counted every word right in each saved recording. This checks words, not pronunciation.
+- Pratyush checked the 20 riskiest recordings by ear: 19 were right. Chalisa 12 (बहुत sounded like "bohaut") was redone and they chose the new take.
+- Names ending in हा that Saaras wrote with ः (such as दर्पहा) sounded right by ear, so Saaras mishears them.
+- Tests, lint and types pass, and recordings play in the local app.
+
+**Open**
+- The other 132 have not been checked by ear.
+- Not pushed. The live site has the old voice.
+- Bulbul has no Sanskrit, so it still reads in Hindi.
+
+### Session 5 (built 25 Dec 2026): Phase 5
+
+**Scope:** the names inside shlokas 1 to 10.
+
+**Changes**
+- 94 names with draft Hindi and English meanings in our own words (`lib/names.ts`).
+- After a recitation, the app says which names were missed, even inside a joined word.
+
+**Verified**
+- The split and order match the numbered list on Hindi Wikipedia.
+- Leaving out each of the 94 names is reported. सर्वः and शर्वः sound alike to the checker, so it may name the other one.
+- No name was wrongly reported in 20 full Bulbul readings.
+
+**Open**
+- Pratyush read and approved all 94 names and meanings as drafted (25 Dec).
+- `phase-4-ready` is a local snapshot of Phase 4 without this work. It has the old voice, so do not push it as it is.
+
+### Session 4 (built 25 Dec 2026): Phase 4
+
+**Scope:** Vishnu Sahasranamam first, all 108 shlokas of names.
+
+**Changes**
+- Text from Sanskrit Wikisource (CC BY-SA 4.0), credited in the app and README. The PDF Pratyush linked blocks automated downloads.
+- An editor's note, "(or विरतो)", was found inside shloka 43 and removed. The app uses विरजो. A test now rejects such notes.
+- Bulbul audio for all 108. The app opens on this text, and each text has its own progress count.
+- Verses are picked from a grid of numbers that shows learnt and to-practise verses (`app/verse-picker.tsx`), not a dropdown.
+- The checker accepts Sanskrit ending changes (दक्षः/दक्षो), ऋ as रि or रु, and Saaras writing वीरहा as वीरः.
+- Joined words can no longer hide a short missed word such as यत् or च.
+
+**Verified: recited by Pratyush on the local app (25 Dec), missing words on purpose in some**
+
+| Shloka | Result |
+|---|---|
+| 1 | 5 of 6. भूतकृद्भूतभृद्भावो marked wrong; left out on purpose |
+| 2 | 12 of 12 |
+| 3 | 7 of 8. पुरुषोत्तमः marked missed |
+| 4 | 9 of 9 |
+| 5 | 7 of 8. विधाता marked missed |
+
+They found that the grid did not tell a verse said correctly from one never tried. It now shows steps done, such as 1/3.
+
+**Verified**
+- Leaving out any one word of any shloka is noticed, tested on the text itself.
+- 216 Bulbul readings checked by Saaras: 142 had every word right. The rules were tuned on these same readings.
+- In the app, two recitations with a skipped name were caught. No shloka overflows a phone screen in any script.
+
+**Open**
+- For the recordings, see Session 6.
+- Compare the text with the PDF Pratyush linked. Pratyush confirmed विरजो in shloka 43.
+- Known limits: वीरः said for वीरहा, or महाकर्मा for महाक्रमो, counts as right.
+
 ### Session 3 (built 25 Dec 2026, pushed 26 Dec): Phase 3
 
 **Scope:** learn the whole Hanuman Chalisa by heart.
 
 **Changes**
 - All 43 verses, with text from https://shlokam.org/shloka/hanuman-chalisa.htm (`lib/chalisa.json`), audio, meanings and word lists.
-- Verses are picked from a grid of numbers that shows learnt and to-practise verses (`app/verse-picker.tsx`).
 - Three steps per verse: read along, fill the gaps, from memory. Missed words come back until said right while hidden.
 - Progress, script and language are saved on the device. A word marked wrongly can be tapped to count it as right.
-- All 44 recordings use `bulbul:v4-flash`, voice `ishita_hi_devotional`, chosen by Pratyush. They found `bulbul:v3` poorly pronounced.
 - The checker accepts modern spellings Saaras uses for old Awadhi words (महाबीर/महावीर, तुम्हरे/तुम्हारे).
 - 105B explanations were rewritten, and weak ones are hidden (empty in `lib/explanations.json`).
 
@@ -47,7 +174,7 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 **Open**
 - Pratyush read and approved the 42 new meanings (25 Dec).
-- Pratyush checked the riskiest recordings by ear and approved a new take of chaupai 12. The rest were checked only by Saaras.
+- For the recordings, see Session 6.
 - The new verses have not been recited by a person yet.
 
 ### Session 2 (25 Dec 2026): Phase 2

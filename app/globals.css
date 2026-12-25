@@ -1,11 +1,64 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-verse: var(--font-devanagari), serif;
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --font-verse: var(--font-tiro), var(--font-tiro-tamil), serif;
+  --color-deep: var(--deep);
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-haldi: #f7b917;
+  --color-correct: #17633f;
+  --color-changed: #8a4b00;
+  --color-missed: #b3122a;
 }
 
-body {
-  background: #fdf8ef;
-  color: #2b1d14;
-  font-family: system-ui, sans-serif;
+/* Each text wears the colour of its own tradition. */
+[data-book="chalisa"] {
+  --deep: #b8260f; /* sindoor, offered to Hanuman */
+  --ground: #fdf3f1;
+  --ink: #33110b;
+}
+[data-book="sahasranamam"] {
+  --deep: #1c2b6e; /* Vishnu, dark as a rain cloud */
+  --ground: #f1f4fc;
+  --ink: #11183a;
+}
+[data-book="gita"] {
+  --deep: #0a4f4b; /* Krishna's peacock feather */
+  --ground: #edf6f4;
+  --ink: #0b2b29;
+}
+
+@layer base {
+  /* Anek sits high on its line; this centres it in controls. */
+  button,
+  summary,
+  fieldset label {
+    padding-top: 0.2em;
+  }
+}
+
+@layer base {
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+@keyframes time-left {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes listening {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-listening { animation: none !important; }
+  * { transition: none !important; }
 }

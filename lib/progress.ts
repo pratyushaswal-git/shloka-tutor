@@ -16,6 +16,13 @@ const numberOf = (step: Step) => steps.findIndex((s) => s.id === step) + 1;
 
 export const progressOf = (progress: Progress, id: string) => progress[id] ?? fresh;
 
+export type VerseState = "new" | "started" | "practise" | "learnt";
+
+export function stateOf({ done, weak }: VerseProgress): VerseState {
+  if (weak.length > 0) return "practise";
+  return done === LEARNT ? "learnt" : done > 0 ? "started" : "new";
+}
+
 /** The first step not finished yet, or the last one. */
 export const nextStep = ({ done }: VerseProgress): Step => steps[Math.min(done, LEARNT - 1)].id;
 

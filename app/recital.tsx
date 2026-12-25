@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { splitWords, type Comparison, type WordResult } from "@/lib/compare";
+import { missedNames } from "@/lib/names";
 import { afterRecital, hiddenWords, progressOf, steps, type Step, type VerseProgress } from "@/lib/progress";
-import { toScript } from "@/lib/script";
+import { scripts, toScript } from "@/lib/script";
 import type { Verse } from "@/lib/verses";
+import { Choice } from "./choice";
 import { Meaning } from "./meaning";
 import { getSaved, save, useSaved } from "./saved";
 
@@ -14,9 +16,15 @@ type Result = Comparison & { transcript: string; before: VerseProgress };
 const MAX_MS = 28_000;
 
 const styles: Record<WordResult["status"], string> = {
-  ok: "text-emerald-800",
-  wrong: "text-amber-800 underline decoration-wavy underline-offset-8",
-  missed: "text-red-700 line-through",
+  ok: "text-correct",
+  wrong: "text-changed",
+  missed: "text-missed line-through decoration-2",
+};
+
+const hints: Record<Step, string> = {
+  read: "Listen first, then recite as you read.",
+  gaps: "Recite the whole verse, filling in the hidden words.",
+  memory: "Recite the whole verse from memory.",
 };
 
 const missedIn = (lines: WordResult[][]) => lines.flat().flatMap((w, i) => (w.status === "ok" ? [] : [i]));
@@ -26,12 +34,14 @@ export function Recital(props: {
   step: Step;
   onStep: (step: Step) => void;
   onNextVerse?: () => void;
+  children?: ReactNode;
 }) {
   const { verse, step } = props;
-  const { script, progress } = useSaved();
+  const { script, progress, language } = useSaved();
   const [state, setState] = useState<"idle" | "recording" | "checking">("idle");
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
+  const [heardShare, setHeardShare] = useState<number | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const player = useRef<HTMLAudioElement>(null);
   const left = useRef(false);
@@ -62,10 +72,11 @@ export function Recital(props: {
       form.set("audio", audio, audio.type.includes("mp4") ? "recitation.mp4" : "recitation.webm");
       const response = await fetch("/api/check", { method: "POST", body: form });
       const body = await response.json();
-      if (!response.ok) throw new Error(body.error);
-      if (!left.current) show({ ...body, before: progressOf(getSaved().progress, verse.id) });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong");
+      if (!response.ok) setError(body.error);
+      else if (!left.current) show({ ...body, before: progressOf(getSaved().progress, verse.id) });
+    } catch {
+      // No connection, or a reply that did not come from our own code.
+      setError("Your recitation could not be checked. Check your connection and recite again.");
     }
     setState("idle");
   }
@@ -114,83 +125,146 @@ export function Recital(props: {
   const hidden = hiddenWords(step, count, progressOf(progress, verse.id).weak);
   const starts = lines.map((_, i) => lines.slice(0, i).flat().length);
   const missed = result ? missedIn(result.lines) : [];
+  const namesMissed =
+    result && verse.names ? missedNames(verse.lines, verse.names, result.lines.flat(), result.transcript) : [];
   const following = steps[steps.findIndex((s) => s.id === step) + 1];
-  const action = "min-h-12 rounded-full bg-emerald-800 px-6 font-medium text-white";
+  const dandas = script === "devanagari" ? ["।", "॥"] : ["", ""];
+
+  function listen() {
+    const audio = player.current!;
+    if (!audio.paused) return audio.pause();
+    setError("");
+    audio.play().catch(() => setError("The audio could not play. Check your connection and try again."));
+  }
+
+  const main = "flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-deep px-5 text-lg font-semibold text-white hover:brightness-110 disabled:opacity-60";
+  const other = "relative flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-deep bg-white px-5 text-lg font-medium text-deep hover:bg-deep/8";
+  const forward =
+    result && missed.length === 0
+      ? following
+        ? { label: `Next: ${following.label}`, go: () => props.onStep(following.id) }
+        : props.onNextVerse && { label: "Next verse", go: props.onNextVerse }
+      : undefined;
 
   return (
     <>
-      <section lang={lang} className="rounded-2xl bg-white p-6 font-verse text-2xl leading-loose shadow-sm">
-        {step === "read" && !result
-          ? verse.lines.map((line) => <p key={line}>{write(line)}</p>)
-          : lines.map((words, l) => (
-              <p key={l}>
-                {words.map((word, w) => {
-                  const position = starts[l] + w;
-                  const checked = result?.lines[l][w];
-                  if (!checked)
-                    return hidden.has(position) ? (
-                      <span key={w}>
-                        <span aria-hidden className="inline-block w-14 border-b-2 border-stone-400">&nbsp;</span>
-                        <span lang="en" className="sr-only">hidden word</span>{" "}
-                      </span>
-                    ) : (
-                      <span key={w}>{write(word)} </span>
-                    );
-                  if (checked.status === "ok") return <span key={w} className={styles.ok}>{write(word)} </span>;
-                  return (
-                    <button key={w} className="mr-2" onClick={() => countAsRight(position)}>
+      <section
+        lang={lang}
+        aria-label="Verse"
+        className={`flex flex-col justify-center gap-y-3 py-9 text-center font-verse leading-[1.7] text-balance wrap-anywhere lg:py-14 ${script === "devanagari" ? "text-[1.75rem] lg:text-4xl" : "text-[1.4375rem] lg:text-3xl"}`}
+      >
+        {lines.map((words, l) => (
+          <p key={l}>
+            {words.map((word, w) => {
+              const position = starts[l] + w;
+              const checked = result?.lines[l][w];
+              if (checked && checked.status !== "ok")
+                return (
+                  <span key={w}>
+                    <button className="inline-flex flex-col items-center rounded-lg bg-white px-2 pt-0! align-baseline" onClick={() => countAsRight(position)}>
                       <span className={styles[checked.status]}>{write(word)}</span>
-                      <span lang="en" className="ml-1 font-sans text-xs text-stone-600">
+                      <span lang="en" className="pb-1 font-sans text-sm leading-tight text-ink/80">
                         {checked.status === "missed" ? "missed" : `heard ${write(checked.heard ?? "")}`}
                       </span>
-                    </button>
-                  );
-                })}
-              </p>
-            ))}
+                    </button>{" "}
+                  </span>
+                );
+              if (!checked && hidden.has(position))
+                return (
+                  <span key={w}>
+                    <span aria-hidden className="inline-block h-[0.9em] w-16 rounded-full bg-deep/15 align-middle" />
+                    <span lang="en" className="sr-only">hidden word</span>{" "}
+                  </span>
+                );
+              return <span key={w} className={checked && styles.ok}>{write(word)} </span>;
+            })}
+            <span aria-hidden className="-ml-[0.12em] text-deep">{dandas[l]}</span>
+          </p>
+        ))}
       </section>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          className="min-h-12 rounded-full bg-orange-800 px-6 font-medium text-white disabled:opacity-50"
-          disabled={state === "checking"}
-          onClick={() => (state === "recording" ? recorder.current?.stop() : record())}
-        >
-          {state === "recording" ? "Stop and check" : state === "checking" ? "Checking…" : result ? "Recite again" : "Recite"}
-        </button>
-        {result && missed.length === 0 && following && (
-          <button className={action} onClick={() => props.onStep(following.id)}>Next step: {following.label}</button>
-        )}
-        {result && missed.length === 0 && !following && props.onNextVerse && (
-          <button className={action} onClick={props.onNextVerse}>Next verse</button>
-        )}
-      </div>
-
-      <div aria-live="polite" className="space-y-1">
-        {error && <p className="text-red-700">{error}</p>}
-        {result && (
+      <div aria-live="polite" className="mb-6 space-y-3 text-center text-lg">
+        {error ? (
+          <p className="font-medium text-missed">{error}</p>
+        ) : result ? (
           <>
-            <p className="font-medium">
-              {count - missed.length} of {count} words right.
-              {missed.length === 0 && !following && " You know this verse by heart!"}
+            <p className="text-2xl font-semibold">
+              {missed.length > 0
+                ? `${count - missed.length} of ${count} words right`
+                : following
+                  ? "Every word right"
+                  : "You know this verse by heart"}
             </p>
-            {missed.length > 0 && (
-              <p className="text-stone-600">Marked wrongly? Tap the word to count it as right.</p>
+            {namesMissed.length > 0 && (
+              <div className="rounded-3xl bg-white p-5 text-left">
+                <p className="font-medium">{namesMissed.length === 1 ? "Name missed" : "Names missed"}</p>
+                <ul className="mt-1 space-y-2">
+                  {namesMissed.map((n) => (
+                    <li key={n.word}>
+                      <span lang={lang} className="block font-verse text-xl text-missed">{write(n.word)}</span>
+                      <span lang={language} className="text-ink/80">{n[language]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
-            <p className="text-stone-600">
+            {missed.length > 0 && <p className="text-ink/80">Marked wrongly? Tap the word to count it as right.</p>}
+            <p className="text-base text-ink/80">
               Saaras heard: <span lang={lang} className="font-verse">{write(result.transcript.replace(/[।॥]/g, ""))}</span>
             </p>
-            {result.extra.length > 0 && <p className="text-stone-600">Extra words: {write(result.extra.join(", "))}</p>}
+            {result.extra.length > 0 && <p className="text-base text-ink/80">Extra words: {write(result.extra.join(", "))}</p>}
           </>
+        ) : (
+          <p className="text-ink/80">{state === "recording" ? "Listening. Tap Stop when you finish." : hints[step]}</p>
         )}
       </div>
 
-      <div>
-        <p className="mb-1 text-sm font-medium">Listen</p>
-        <audio ref={player} controls preload="none" className="w-full" src={`/audio/${verse.id}.mp3`} aria-label="Listen to the verse" />
+      <div className="space-y-4 pb-6">
+        <Choice label="Read in" options={scripts} value={script} onChange={(id) => save({ script: id })} />
+        {(verse.meaning || verse.names) && <Meaning verse={verse} write={write} />}
+        {props.children}
       </div>
 
-      <Meaning verse={verse} write={write} />
+      <div className="sticky bottom-0 -mx-4 mt-auto border-t border-deep/20 bg-ground px-4 py-3 lg:mx-0 lg:px-0 lg:pb-6">
+        <audio
+          ref={player}
+          preload="none"
+          src={`/audio/${verse.id}.mp3`}
+          onPlay={() => setHeardShare(0)}
+          onTimeUpdate={(e) => !e.currentTarget.paused && setHeardShare(e.currentTarget.currentTime / e.currentTarget.duration || 0)}
+          onPause={() => setHeardShare(null)}
+        />
+        {state === "recording" ? (
+          <button className={`${main} relative w-full overflow-hidden`} onClick={() => recorder.current?.stop()}>
+            <span aria-hidden className="absolute inset-0 origin-left bg-black/30" style={{ animation: `time-left ${MAX_MS}ms linear both` }} />
+            <span aria-hidden className="animate-listening relative size-3 rounded-full bg-white" style={{ animation: "listening 1.2s ease-in-out infinite" }} />
+            <span className="relative">Stop and check</span>
+          </button>
+        ) : (
+          <div className="flex gap-2.5">
+            {forward ? (
+              <button className={other} onClick={record}>Again</button>
+            ) : (
+              <button className={other} disabled={state === "checking"} onClick={listen}>
+                {heardShare !== null && (
+                  <span aria-hidden className="absolute inset-0 origin-left bg-deep/15 transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${heardShare})` }} />
+                )}
+                <svg aria-hidden viewBox="0 0 16 16" className="relative size-4 fill-current">
+                  <path d={heardShare === null ? "M3 1.5v13l11-6.5z" : "M3 2h3.5v12H3zM9.5 2H13v12H9.5z"} />
+                </svg>
+                <span className="relative">{heardShare === null ? "Listen" : "Pause"}</span>
+              </button>
+            )}
+            {forward ? (
+              <button className={main} onClick={forward.go}>{forward.label}</button>
+            ) : (
+              <button className={main} disabled={state === "checking"} onClick={record}>
+                {state === "checking" ? "Checking…" : result ? "Recite again" : "Recite"}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
     </>
   );
 }
