@@ -1,16 +1,19 @@
 # Shloka Tutor
 
-Learn shlokas by heart. Listen to a verse, recite it from memory, and see which words you missed or changed.
+Learn the Hanuman Chalisa by heart. Listen to a verse, recite it, and see which words you missed or changed.
 Read it in Devanagari, Roman or Tamil letters, with its meaning in Hindi or English.
+
+Each verse has three steps: read along, fill the gaps, then recite from memory. Words you miss come back for practice.
+Progress is saved only on your device.
 Built for the Sarvam Year-End Hackathon, "Learn a New Skill" track.
 
 **Try it:** https://shloka-tutor.vercel.app/
 
 ## Sarvam products used
 
-- **Bulbul** (`bulbul:v3`) reads the verse aloud. The audio is made once by `npm run audio` and saved in `public/audio`.
+- **Bulbul** (`bulbul:v4-flash`) reads the verse aloud. The audio is made once by `npm run audio` and saved in `public/audio`.
 - **Saaras** (`saaras:v4`, verbatim) writes down what you recited, in Hindi or Sanskrit.
-- **Sarvam 105B** (`sarvam-105b`) explains each verse simply, using only the meaning and word list in `lib/verses.ts`.
+- **Sarvam 105B** (`sarvam-105b`) explains each verse simply, using only the meaning and word list in `lib/meanings.ts`.
   Explanations are made by `npm run explain`, saved in `lib/explanations.json`, and labelled as AI-written.
 
 It checks words, not pronunciation: vowel length and similar sounds are not judged.
@@ -23,5 +26,6 @@ Needs Node.js 24 or later and a Sarvam API key.
 2. Copy `.env.example` to `.env` and add your key.
 3. `npm run dev`, then open http://localhost:3000
 
-`npm test` runs the tests. They need no key. After adding a verse to `lib/verses.ts`, run `npm run audio` and `npm run explain`, and read the new
+`npm test` runs the tests. They need no key. After adding a verse to `lib/verses.ts` and
+`lib/meanings.ts`, run `npm run audio` and `npm run explain`, and read the new
 explanation before publishing it.

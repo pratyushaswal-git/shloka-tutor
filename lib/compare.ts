@@ -7,23 +7,64 @@ export type Comparison = { lines: WordResult[][]; extra: string[] };
 
 /**
  * Reduce a Devanagari word to a rough sound key, so spelling choices made by the
- * transcriber (गुन/गुण, तिहुँ/तिहू, सङ्गो/संगो) do not count as mistakes.
- * This also hides vowel length and sibilants: we check words, not pronunciation.
+ * transcriber do not count as mistakes: गुन/गुण, and old Awadhi words that Saaras
+ * writes in modern Hindi, such as महाबीर/महावीर, साजै/साजे and बुधि/बुद्धि.
+ * This also hides vowel length and similar sounds: we check words, not pronunciation.
  */
 export function soundKey(word: string): string {
   return word
     .normalize("NFC")
+    .replace(/[^\u0900-\u097F]/g, "")
+    .replace(/़/g, "")
+    .replace(/ज्ञ/g, "ग्य")
+    .replace(/क्ष/g, "छ")
+    .replace(/द्ध/g, "ध")
+    .replace(/च्छ/g, "छ")
+    .replace(/([क-ह])्\1/g, "$1")
     .replace(/[ङञ]्/g, "ं")
-    .replace(/[नम]्(?=[क-म])/g, "ं")
-    .replace(/[ऽःंँ़्]/g, "")
+    .replace(/[णनम]्(?=[क-म])/g, "ं")
+    .replace(/[ऽःंँ्]/g, "")
     .replace(/ण/g, "न")
     .replace(/[शष]/g, "स")
+    .replace(/व/g, "ब")
     .replace(/ी/g, "ि")
     .replace(/ू/g, "ु")
+    .replace(/ै/g, "े")
+    .replace(/ौ/g, "ो")
     .replace(/ई/g, "इ")
     .replace(/ऊ/g, "उ")
-    .replace(/[^\u0900-\u097F]/g, "");
+    .replace(/िआ/g, "िया")
+    .replace(/ये|ए|ऐ/g, "य");
 }
+
+/** Other ways Saaras was seen to write these words when they were said correctly. */
+const spellings: Record<string, string[]> = {
+  औ: ["और"],
+  कबि: ["कभी"],
+  करई: ["करै"],
+  करहु: ["करो"],
+  कीजै: ["कीजय"],
+  तुम्हरे: ["तुम्हारे", "तुमरे"],
+  तुम्हरो: ["तुम्हारो", "तुमरो"],
+  दिगपाल: ["दिक्पाल"],
+  दुआरे: ["द्वारे"],
+  धरई: ["धरै"],
+  न: ["ना"],
+  नौ: ["नव"],
+  नौनिधि: ["नवनिधि"],
+  बन्दन: ["बंधन"],
+  बरनउँ: ["बरनो"],
+  बसहु: ["बसो"],
+  यह: ["ये"],
+  लहै: ["लह", "लहहै"],
+  समभाई: ["संभाई"],
+  सम्हारो: ["संहारो", "संभारो"],
+  सहस्र: ["सहस्त्र"],
+  सियहिं: ["सिंहि", "सिंहही"],
+};
+const alsoWritten = new Map(
+  Object.entries(spellings).map(([word, others]) => [soundKey(word), others.map(soundKey)]),
+);
 
 function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -44,12 +85,12 @@ function distance(a: string, b: string): number {
 export function sameWord(expected: string, heard: string): boolean {
   const a = soundKey(expected);
   const b = soundKey(heard);
-  if (a === b) return true;
+  if (a === b || alsoWritten.get(a)?.includes(b)) return true;
   // One slip is tolerated only in long compound words.
   return a.length >= 9 && distance(a, b) <= 1;
 }
 
-const splitWords = (text: string) =>
+export const splitWords = (text: string) =>
   text.replace(/[^\u0900-\u097F\s]|[।॥]/g, " ").split(/\s+/).filter(Boolean);
 
 type Step = { cost: number; used: number; took: number; same: boolean };

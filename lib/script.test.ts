@@ -3,7 +3,9 @@ import { test } from "node:test";
 import { toScript } from "./script.ts";
 import { verses } from "./verses.ts";
 
-const [chalisa, gita] = verses.map((v) => v.lines);
+const linesOf = (id: string) => verses.find((v) => v.id === id)!.lines;
+const chalisa = linesOf("hanuman-chalisa-1");
+const gita = linesOf("gita-2-47");
 
 test("writes verses in Roman letters", () => {
   assert.deepEqual(chalisa.map((l) => toScript(l, "roman", false)), [

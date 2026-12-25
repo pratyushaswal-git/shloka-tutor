@@ -4,7 +4,9 @@ import { compare } from "./compare.ts";
 import { verses } from "./verses.ts";
 
 // Transcripts are based on real Saaras v4 output (verbatim mode).
-const [chalisa, gita] = verses.map((v) => v.lines);
+const linesOf = (id: string) => verses.find((v) => v.id === id)!.lines;
+const chalisa = linesOf("hanuman-chalisa-1");
+const gita = linesOf("gita-2-47");
 const problems = (lines: string[], transcript: string) => {
   const result = compare(lines, transcript);
   return {
@@ -21,6 +23,18 @@ test("accepts a correct recitation despite spelling differences", () => {
 
 test("accepts words that are split or joined differently", () => {
   assert.deepEqual(problems(gita, "कर्मण्येवा धिकारस्ते माफलेषु कदाचन मा कर्मफल हेतुर्भूर्मा ते संगोऽस्त्वकर्मणि"), none);
+});
+
+test("accepts old Awadhi words written in modern Hindi", () => {
+  const heard = {
+    "hanuman-chalisa-doha-2": "बुद्धिहीन तनु जानिके सुमिरों पवन कुमार बल बुद्धि विद्या देहु मोहि हरहु कलेश बिकार",
+    "hanuman-chalisa-3": "महावीर विक्रम बजरंगी कुमती निवार सुमती के संगी",
+    "hanuman-chalisa-5": "हाथ वज्र और ध्वजा बिराजे कांधे मूज जनेऊ साजे",
+    "hanuman-chalisa-12": "रघुपति कीन्ही बहुत बड़ाई तुम मम प्रिय भरत ही संभाई",
+    "hanuman-chalisa-17": "तुम्हारो मंत्र विभीषण माना लंकेश्वर भय सब जग जाना",
+    "hanuman-chalisa-31": "अष्टसिद्धि नवनिधि के दाता असबर दीन जानकी माता",
+  };
+  for (const [id, transcript] of Object.entries(heard)) assert.deepEqual(problems(linesOf(id), transcript), none, id);
 });
 
 test("finds missed words", () => {

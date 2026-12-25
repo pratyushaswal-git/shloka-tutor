@@ -3,17 +3,24 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { compare } from "../lib/compare.ts";
 import { sarvam } from "../lib/sarvam.ts";
+import { inParallel } from "./in-parallel.ts";
 import { verses, type Verse } from "../lib/verses.ts";
 
-const TRIES = 5;
+const TRIES = 6;
 const force = process.argv.includes("--force");
+
+/** Respelled for the voice only, where it stumbles on the real spelling. The app still shows the real text. */
+const spoken: Record<string, string> = {
+  "hanuman-chalisa-12": "रघुपति कीन् ही बहु त बड़ाई। तुम मम प्रिय भरतहि सम भाई",
+};
 
 async function read(verse: Verse) {
   const { audios } = await sarvam().textToSpeech.convert({
     // Never end with ॥: Bulbul then adds a "त" sound to the last word.
-    text: verse.lines.join("। ") + "।",
+    text: (spoken[verse.id] ?? verse.lines.join("। ").replaceAll("-", " ")) + "।",
     language_code: "hi-IN",
-    model: "bulbul:v3",
+    model: "bulbul:v4-flash",
+    speaker: "ishita_hi_devotional",
     pace: 0.85,
     output_audio_codec: "mp3",
   });
@@ -33,18 +40,18 @@ async function listenBack(verse: Verse, audio: Buffer) {
   return { ok, transcript };
 }
 
-for (const verse of verses) {
+async function record(verse: Verse) {
   const file = `public/audio/${verse.id}.mp3`;
-  if (existsSync(file) && !force) continue;
+  if (existsSync(file) && !force) return;
 
-  let saved = false;
   // Bulbul reads a little differently each time, so a bad take is worth retrying.
-  for (let i = 1; i <= TRIES && !saved; i++) {
+  for (let i = 1; i <= TRIES; i++) {
     const audio = await read(verse);
     const { ok, transcript } = await listenBack(verse, audio);
     console.log(ok ? "saved" : "rejected", verse.id, `(take ${i})`, transcript);
-    if (ok) writeFileSync(file, audio);
-    saved = ok;
+    if (ok) return writeFileSync(file, audio);
   }
-  if (!saved) throw new Error(`No good take of ${verse.id} in ${TRIES} tries`);
+  throw new Error(`No good take of ${verse.id} in ${TRIES} tries`);
 }
+
+await inParallel(verses, 4, record);

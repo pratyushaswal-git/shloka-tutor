@@ -16,7 +16,7 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - Do not send `keyterms` to Saaras when checking a recitation: hinting the verse can hide mistakes.
 - Do not end Bulbul text with ॥: it adds a "त" sound to the last word.
 - Do not use Sarvam's transliteration API for verses: it changes words. Use `lib/script.ts`.
-- Sarvam 105B may explain only the meaning in `lib/verses.ts`. Read every new explanation before publishing.
+- Sarvam 105B may explain only the meaning in `lib/meanings.ts`. Read every new explanation before publishing.
 - The app checks words, not pronunciation. Do not claim more than that.
 
 ## Commands
@@ -26,6 +26,29 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - `npm run explain` after adding a verse
 
 ## Session Log
+
+### Session 3 (built 25 Dec 2026, pushed 26 Dec): Phase 3
+
+**Scope:** learn the whole Hanuman Chalisa by heart.
+
+**Changes**
+- All 43 verses, with text from https://shlokam.org/shloka/hanuman-chalisa.htm (`lib/chalisa.json`), audio, meanings and word lists.
+- Verses are picked from a grid of numbers that shows learnt and to-practise verses (`app/verse-picker.tsx`).
+- Three steps per verse: read along, fill the gaps, from memory. Missed words come back until said right while hidden.
+- Progress, script and language are saved on the device. A word marked wrongly can be tapped to count it as right.
+- All 44 recordings use `bulbul:v4-flash`, voice `ishita_hi_devotional`, chosen by Pratyush. They found `bulbul:v3` poorly pronounced.
+- The checker accepts modern spellings Saaras uses for old Awadhi words (महाबीर/महावीर, तुम्हरे/तुम्हारे).
+- 105B explanations were rewritten, and weak ones are hidden (empty in `lib/explanations.json`).
+
+**Verified**
+- 129 Bulbul readings checked by Saaras: 99 had every word right. The rest were misread by Bulbul or misheard by Saaras, so some
+  correct recitations may still be marked wrong. That is why a word can be tapped.
+- Tests, lint, build, and the learning steps in a phone-sized browser.
+
+**Open**
+- Pratyush read and approved the 42 new meanings (25 Dec).
+- Pratyush checked the riskiest recordings by ear and approved a new take of chaupai 12. The rest were checked only by Saaras.
+- The new verses have not been recited by a person yet.
 
 ### Session 2 (25 Dec 2026): Phase 2
 
@@ -40,7 +63,7 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 **Verified:** tests, lint and build; script switching, a half recitation and both meaning languages in a phone-sized browser.
 
 **Open**
-- Claude wrote the meanings and word lists. They need checking against a trusted book.
+- Claude wrote the meanings and word lists. Pratyush read them and confirmed they look right (25 Dec).
 - The Tamil spelling needs checking by a Tamil reader.
 
 ### Session 1 (25 Dec 2026): Phases 0 and 1
