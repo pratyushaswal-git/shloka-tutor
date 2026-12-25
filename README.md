@@ -3,6 +3,8 @@
 Learn shlokas by heart. Listen to a verse, recite it from memory, and see which words you missed or changed.
 Built for the Sarvam Year-End Hackathon, "Learn a New Skill" track.
 
+**Try it:** https://shloka-tutor.vercel.app/
+
 ## Sarvam products used
 
 - **Bulbul** (`bulbul:v3`) reads the verse aloud. The audio is made once by `npm run audio` and saved in `public/audio`.

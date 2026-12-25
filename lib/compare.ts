@@ -45,8 +45,6 @@ export function sameWord(expected: string, heard: string): boolean {
   const a = soundKey(expected);
   const b = soundKey(heard);
   if (a === b) return true;
-  // Saaras sometimes adds a stray final consonant (उजागर → उजागरत).
-  if (a.length >= 4 && b.length === a.length + 1 && b.startsWith(a)) return true;
   // One slip is tolerated only in long compound words.
   return a.length >= 9 && distance(a, b) <= 1;
 }

@@ -8,13 +8,13 @@
 - [x] Saaras transcribes a recitation
 - [x] Missed, wrong and extra words are shown
 
-## Phase 1: Works for a real person, online (25 Dec)
+## Phase 1: Works for a real person, online (25 Dec) ✅
 - [x] Both verses checked against published texts
-- [ ] Tested with real recitations: spoken, sung, and with background noise
-- [ ] Any wrong marking fixed, with a test for each fix
+- [x] Tested with real recitations, spoken and sung
+- [x] Problems found in testing fixed, with a test for each fix
 - [x] Bulbul audio generated once by a script and saved, so listening is instant and costs nothing per play
 - [x] Limits on the recitation check, to protect API credits
-- [ ] Live link
+- [x] Live link: https://shloka-tutor.vercel.app/
 
 **Done when:** a correct recitation on a phone, using the live link, is marked correct, and a skipped word is caught.
 
@@ -35,6 +35,7 @@
 
 ## Phase 4: Polish (28 Dec)
 - [ ] Visual design, phone first
+- [ ] Tested with real background noise
 - [ ] Clear messages for no microphone, silence and a lost connection
 - [ ] Tried by 3 to 5 people, and their biggest problems fixed
 
