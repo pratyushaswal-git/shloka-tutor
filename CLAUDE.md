@@ -15,14 +15,33 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - Verse text must match a published source. Never let a model write or correct it.
 - Do not send `keyterms` to Saaras when checking a recitation: hinting the verse can hide mistakes.
 - Do not end Bulbul text with ॥: it adds a "त" sound to the last word.
+- Do not use Sarvam's transliteration API for verses: it changes words. Use `lib/script.ts`.
+- Sarvam 105B may explain only the meaning in `lib/verses.ts`. Read every new explanation before publishing.
 - The app checks words, not pronunciation. Do not claim more than that.
 
 ## Commands
 
 - `npm run dev` · `npm test` · `npm run lint` · `npm run build`
 - `npm run audio` after adding a verse; it listens back and refuses a misread verse
+- `npm run explain` after adding a verse
 
 ## Session Log
+
+### Session 2 (25 Dec 2026): Phase 2
+
+**Scope:** help people understand a verse, and read it without knowing Devanagari.
+
+**Changes**
+- Verses, results and "Saaras heard" can be read in Devanagari, Roman or Tamil letters.
+- "What does it mean?" shows the meaning, hard words, and an explanation by Sarvam 105B, in Hindi or English.
+- Letters are converted by fixed rules in `lib/script.ts`. Sarvam's transliteration API turned "उजागर" into "Ubah",
+  garbled Gita 2.47, and does not support Hindi to Tamil.
+
+**Verified:** tests, lint and build; script switching, a half recitation and both meaning languages in a phone-sized browser.
+
+**Open**
+- Claude wrote the meanings and word lists. They need checking against a trusted book.
+- The Tamil spelling needs checking by a Tamil reader.
 
 ### Session 1 (25 Dec 2026): Phases 0 and 1
 

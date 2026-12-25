@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Comparison, WordResult } from "@/lib/compare";
+import { scripts, toScript, type Script } from "@/lib/script";
 import { verses } from "@/lib/verses";
+import { Choice } from "./choice";
+import { Meaning } from "./meaning";
 
 type Result = Comparison & { transcript: string };
 
@@ -17,6 +20,7 @@ const styles: Record<WordResult["status"], string> = {
 
 export function Tutor() {
   const [verse, setVerse] = useState(verses[0]);
+  const [script, setScript] = useState<Script>("devanagari");
   const [state, setState] = useState<"idle" | "recording" | "checking">("idle");
   const [hidden, setHidden] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
@@ -70,6 +74,8 @@ export function Tutor() {
   const words = result?.lines.flat() ?? [];
   const correct = words.filter((w) => w.status === "ok").length;
   const busy = state !== "idle";
+  const write = (text: string) => toScript(text, script, verse.listenIn === "sa-IN");
+  const lang = verse.listenIn.slice(0, 2) + { devanagari: "", roman: "-Latn", tamil: "-Taml" }[script];
 
   return (
     <div className="mt-8 space-y-6">
@@ -91,16 +97,18 @@ export function Tutor() {
         </select>
       </label>
 
-      <section lang="sa" className="rounded-2xl bg-white p-6 font-verse text-2xl leading-loose shadow-sm">
+      <Choice label="Read in" options={scripts} value={script} onChange={setScript} />
+
+      <section lang={lang} className="rounded-2xl bg-white p-6 font-verse text-2xl leading-loose shadow-sm">
         {result
           ? result.lines.map((line, i) => (
               <p key={i}>
                 {line.map((w, j) => (
                   <span key={j}>
-                    <span className={styles[w.status]}>{w.word}</span>
+                    <span className={styles[w.status]}>{write(w.word)}</span>
                     {w.status !== "ok" && (
                       <span lang="en" className="ml-1 font-sans text-xs text-stone-600">
-                        {w.status === "missed" ? "missed" : `heard ${w.heard}`}
+                        {w.status === "missed" ? "missed" : `heard ${write(w.heard ?? "")}`}
                       </span>
                     )}{" "}
                   </span>
@@ -109,7 +117,7 @@ export function Tutor() {
             ))
           : hidden
             ? <p lang="en" className="font-sans text-base text-stone-500">Text hidden. Recite from memory.</p>
-            : verse.lines.map((line) => <p key={line}>{line}</p>)}
+            : verse.lines.map((line) => <p key={line}>{write(line)}</p>)}
       </section>
 
       <audio ref={player} controls preload="none" className="w-full" src={`/audio/${verse.id}.mp3`} aria-label="Listen to the verse" />
@@ -133,11 +141,13 @@ export function Tutor() {
         {result && (
           <>
             <p className="font-medium">{correct} of {words.length} words right</p>
-            <p className="text-stone-600">Saaras heard: <span lang="sa" className="font-verse">{result.transcript}</span></p>
-            {result.extra.length > 0 && <p className="text-stone-600">Extra words: {result.extra.join(", ")}</p>}
+            <p className="text-stone-600">Saaras heard: <span lang={lang} className="font-verse">{write(result.transcript.replace(/[।॥]/g, ""))}</span></p>
+            {result.extra.length > 0 && <p className="text-stone-600">Extra words: {write(result.extra.join(", "))}</p>}
           </>
         )}
       </div>
+
+      <Meaning key={verse.id} verse={verse} write={write} />
     </div>
   );
 }

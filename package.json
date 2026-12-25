@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --test lib/*.test.ts",
-    "audio": "node --env-file=.env scripts/make-audio.ts"
+    "audio": "node --env-file=.env scripts/make-audio.ts",
+    "explain": "node --env-file=.env scripts/make-explanations.ts"
   },
   "dependencies": {
     "next": "16.5.3",

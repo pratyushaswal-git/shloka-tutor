@@ -19,9 +19,11 @@
 **Done when:** a correct recitation on a phone, using the live link, is marked correct, and a skipped word is caught.
 
 ## Phase 2: Understand the verse (26 Dec)
-- [ ] Sarvam 105B explains each verse simply, in Hindi or English, working from a trusted meaning
-- [ ] Verses shown in Devanagari, Roman or Tamil script, using Sarvam transliteration
-- [ ] Explanations labelled as AI-written
+- [x] Sarvam 105B explains each verse simply, in Hindi or English, working from a written meaning
+- [ ] Meanings and word lists checked by a person against a trusted book
+- [x] Verses shown in Devanagari, Roman or Tamil script
+- [ ] Tamil script checked by a Tamil reader
+- [x] Explanations labelled as AI-written
 
 **Done when:** someone who cannot read Devanagari can follow a verse and say what it means.
 
