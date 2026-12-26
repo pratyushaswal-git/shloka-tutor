@@ -41,6 +41,7 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - Aditya Hridayam: 31 shlokas of Valmiki Ramayana, Yuddha Kanda 105, in both modes.
 - Word sounds are cut from the saved recordings with Saaras word times (`scripts/make-timings.ts`, `lib/timings.json`).
 - "Aa" has text size, letters, meanings and a dark page. The place is kept for the same day, and days read are counted on the device.
+- Questions get a second try before the app says the meaning does not cover them: 1 good question in 10 had been declined.
 - The texts are picked from a list, because four names no longer fit in a row.
 
 **Verified**
@@ -48,6 +49,7 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - Leaving out any word of the Aditya Hridayam is noticed. Saaras writes क्रतवः as कृतवः, so that spelling is accepted.
 - Browser at 320 px (largest text, ten scripts), 375 px and laptop width, light and dark: no text runs off the side. Tapping, Slow, closing by
   scrolling, going to Learn and back to the same verse, and continuing the same day all work.
+- The 19 spoken questions again after that change: 10 answered and 9 declined, as they should be.
 - The message for sound that cannot play, simulated. Contrast: at least 5 to 1 for all text.
 
 **Open**
