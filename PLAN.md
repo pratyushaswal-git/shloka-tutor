@@ -89,6 +89,8 @@
 ## Phase 7: Submit (29 Dec)
 - [ ] No new features; fixes only
 - [x] README with setup steps, screenshots and live link
+- [x] App icon, and a picture when the link is shared
+- [x] README pictures show the finished design
 - [ ] Demo video
 - [ ] Final submission sent well before midnight IST
 
@@ -99,7 +101,7 @@ Development goes on locally. Each release is tested, pushed, checked on the live
 - [ ] 28 Dec, morning: the Aditya Hridayam
 - [ ] 28 Dec, evening: playing a whole text with words lit up, and fixes from real phones
 - [ ] The 11 Gita shlokas, only if their meanings are approved by then
-- [ ] 29 Dec: final touches only (screenshots, demo video link, last check), then the final submission
+- [ ] 29 Dec: final touches only (demo video link, last check), then the final submission
 
 ## If time runs short
 Cut in this order: names and meanings beyond shloka 5, then shlokas beyond the first 25.

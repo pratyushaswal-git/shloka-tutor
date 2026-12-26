@@ -29,6 +29,22 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 ## Session Log
 
+### Session 13 (26 Dec 2026): the app is complete on this computer
+
+**Scope:** finish the last development work, then only fixes.
+
+**Changes**
+- App icon (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`) and a picture for shared links (`app/opengraph-image.png`).
+- No web app manifest on purpose: a reading page saved to the home screen would open the start page instead.
+- README pictures retaken, with one of a voice question. The progress in them is sample data.
+
+**Verified:** the production build, driven like a user with saved recordings as the microphone
+- Chaupai 1 through all three steps: learnt, and still learnt after a reload. A skipped word was caught, on phone and laptop sizes.
+- A spoken question was answered. Play lit up words in all three texts, and tapping a word opened its help.
+- 30 pages at 320, 375 and 1280 px, in seven scripts: nothing runs off the side, and no errors in the console.
+
+**Open:** real phones, real voices for questions, people who read the nine languages, the demo video and the submission.
+
 ### Session 12 (26 Dec 2026): play a whole paath
 
 **Scope:** Pratyush chose this as the last feature before the submission.
@@ -78,7 +94,6 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - Nobody has listened to the cut words or the new recordings yet. Saaras recognised 47 of 61 cut words heard alone.
 - Keeping the screen on, and sound with the phone on silent, can only be checked on a real phone.
 - The new meanings in nine languages are by 105B and not checked by a person. Six that failed its review are shown in English.
-- The older README screenshots still show the row of text buttons that the list replaced.
 - The Sahasranamam prayers, and its shlokas 11 to 108, have no meanings, so none are shown.
 
 **Releases:** develop on `reading`. Pratyush asked for the pushes to be scheduled, one step at a time, with 29 Dec for final touches only.

@@ -20,9 +20,10 @@ Built for the Sarvam Year-End Hackathon, "Learn a New Skill" track.
 **Try it:** https://shloka-tutor.vercel.app/
 
 <p>
-  <img src="docs/phone-sahasranamam.jpg" width="240" alt="Vishnu Sahasranamam on a phone, with 108 beads showing progress">
-  <img src="docs/phone-reading.jpg" width="240" alt="The Chalisa in reading mode, with one word tapped to hear it and see its meaning">
-  <img src="docs/phone-missed-word.jpg" width="240" alt="A Chalisa verse recited from memory, with the missed word marked">
+  <img src="docs/phone-sahasranamam.jpg" width="200" alt="Vishnu Sahasranamam on a phone, with 108 beads showing progress">
+  <img src="docs/phone-reading.jpg" width="200" alt="The Chalisa in reading mode, with one word tapped to hear it and see its meaning">
+  <img src="docs/phone-missed-word.jpg" width="200" alt="A Chalisa verse recited from memory, with the missed word marked">
+  <img src="docs/phone-question.jpg" width="200" alt="A spoken question, How far is the sun, answered in Hindi from the meaning of the verse">
 </p>
 
 ![The Hanuman Chalisa on a laptop, with one missed word marked](docs/laptop-chalisa.jpg)
