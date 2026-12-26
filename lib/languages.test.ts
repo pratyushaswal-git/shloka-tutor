@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { isChecked, languages, type Translations } from "./languages.ts";
+import { everything } from "./readings.ts";
 import { verses } from "./verses.ts";
 
 const scriptOf: Record<string, string> = {
@@ -14,7 +15,7 @@ test("every translated language covers every meaning and name, in its own letter
     if (isChecked(id)) continue;
     const saved: Translations = JSON.parse(readFileSync(`public/meanings/${id}.json`, "utf8"));
     const texts: (string | null)[] = [];
-    for (const verse of verses) {
+    for (const verse of new Set([...verses, ...everything])) {
       if (verse.meaning) texts.push(saved.verses[verse.id]);
       if (verse.names) {
         // Names are matched by position, so a missing one would shift the rest.

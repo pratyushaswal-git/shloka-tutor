@@ -1,12 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { LEARNT, nextStep, progressOf, stateOf, steps, type Step } from "@/lib/progress";
+import { findReading } from "@/lib/readings";
 import { bookOf, books, findVerse } from "@/lib/verses";
 import { Choice } from "./choice";
 import { Mala } from "./mala";
+import { Mode } from "./mode";
 import { Recital } from "./recital";
 import { save, useSaved } from "./saved";
+import { Select } from "./select";
 import { VersePicker } from "./verse-picker";
 
 export function Tutor() {
@@ -38,18 +42,16 @@ export function Tutor() {
     <div data-book={book.id} className="min-h-dvh bg-ground text-ink lg:grid lg:grid-cols-[26rem_1fr]">
       <header className="bg-deep text-white lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
         <div className="mx-auto max-w-md px-4 pt-4 pb-5 lg:pt-8">
-          <h1 className="mb-3 px-1 text-lg font-semibold">Shloka Tutor</h1>
-          <Choice
-            tone="panel"
-            label="Text"
-            options={books.map((b) => ({ id: b.id, label: b.short }))}
-            value={book.id}
-            onChange={openBook}
-          />
-          <div className="mt-4 text-center lg:mt-10 lg:mb-8">
-            <p lang="hi" className="hidden font-verse text-5xl leading-snug lg:block">{book.original}</p>
-            <h2 className="text-2xl leading-tight font-semibold lg:mt-1">{book.title}</h2>
-            <p className="mt-1 hidden text-white/85 lg:block">{book.about}</p>
+          <div className="mb-3 flex items-center justify-between gap-3 pl-1">
+            <h1 className="text-lg font-semibold">Shloka Tutor</h1>
+            <Mode mode="learn" book={book.id} panel />
+          </div>
+          <div className="flex">
+            <Select panel label="Text" options={books.map((b) => ({ id: b.id, label: b.title }))} value={book.id} onChange={openBook} />
+          </div>
+          <div className="hidden text-center lg:mt-8 lg:mb-8 lg:block">
+            <p lang="hi" className="font-verse text-5xl leading-snug">{book.original}</p>
+            <p className="mt-1 text-white/85">{book.about}</p>
           </div>
           {verses.length > 1 ? (
             <div className="relative mt-3">
@@ -90,6 +92,11 @@ export function Tutor() {
           onStep={setChosenStep}
           onNextVerse={index < verses.length - 1 ? () => open(verses[index + 1].id) : undefined}
         >
+          {findReading(book.id) && (
+            <Link prefetch href={`/read/${book.id}#${verse.id}`} className="flex min-h-14 items-center justify-between rounded-3xl bg-white px-5 text-lg font-medium">
+              Read the full text from here <span aria-hidden className="text-deep">→</span>
+            </Link>
+          )}
           {book.source && (
             <p className="text-sm text-ink/75">
               Text from <a className="underline" href={book.source.url}>{book.source.name}</a>, {book.source.licence}

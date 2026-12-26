@@ -2,14 +2,14 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { splitWords, type Comparison, type WordResult } from "@/lib/compare";
-import { languages, type LanguageId } from "@/lib/languages";
+import { languages } from "@/lib/languages";
 import { missedNames } from "@/lib/names";
 import { afterRecital, hiddenWords, progressOf, steps, type Step, type VerseProgress } from "@/lib/progress";
-import { scriptCodes, scripts, toScript, type Script } from "@/lib/script";
+import { scriptCodes, scripts, toScript } from "@/lib/script";
 import type { Verse } from "@/lib/verses";
 import { Ask } from "./ask";
 import { Meaning } from "./meaning";
-import { getSaved, save, useSaved } from "./saved";
+import { getSaved, readIn, save, useSaved } from "./saved";
 import { Select } from "./select";
 import { nameMeaning, useTranslations } from "./translations";
 import { MAX_MS, pauseAudio, useRecorder } from "./use-recorder";
@@ -26,10 +26,6 @@ const hints: Record<Step, string> = {
   read: "Listen first, then recite as you read.",
   gaps: "Recite the whole verse, filling in the hidden words.",
   memory: "Recite the whole verse from memory.",
-};
-
-const languageOf: Partial<Record<Script, LanguageId>> = {
-  bengali: "bn", gujarati: "gu", gurmukhi: "pa", kannada: "kn", malayalam: "ml", odia: "od", tamil: "ta", telugu: "te",
 };
 
 const missedIn = (lines: WordResult[][]) => lines.flat().flatMap((w, i) => (w.status === "ok" ? [] : [i]));
@@ -104,13 +100,9 @@ export function Recital(props: {
   const namesMissed =
     result && verse.names ? missedNames(verse.lines, verse.names, result.lines.flat(), result.transcript) : [];
   const following = steps[steps.findIndex((s) => s.id === step) + 1];
-  const dandas = script === "devanagari" ? ["।", "॥"] : ["", ""];
-
-  /** Someone who picks Telugu letters most likely wants Telugu meanings too. They can still change either. */
-  function readIn(id: Script) {
-    const own = languageOf[id];
-    save(own ? { script: id, language: own } : { script: id });
-  }
+  // A verse of four lines pauses after the second and ends after the fourth.
+  const danda = (line: number) =>
+    script !== "devanagari" ? "" : line === lines.length - 1 ? "॥" : line === lines.length / 2 - 1 ? "।" : "";
 
   function listen() {
     const audio = player.current!;
@@ -161,7 +153,7 @@ export function Recital(props: {
                 );
               return <span key={w} className={checked && styles.ok}>{write(word)} </span>;
             })}
-            <span aria-hidden className="-ml-[0.12em] text-deep">{dandas[l]}</span>
+            <span aria-hidden className="-ml-[0.12em] text-deep">{danda(l)}</span>
           </p>
         ))}
       </section>

@@ -5,13 +5,13 @@ export type Indic = keyof typeof starts;
 const VIRAMA = "्";
 /** Letters a script does not have, or that it writes with another letter in Sanskrit. */
 const instead: Record<Indic, Record<string, string>> = {
-  bengali: { व: "ব", ळ: "ল" },
-  gurmukhi: { ष: "ਸ਼", श: "ਸ਼", ळ: "ਲ਼", ऋ: "ਰਿ", "ृ": "੍ਰਿ", ऽ: "’" },
+  bengali: { व: "ব", ळ: "ল", ॐ: "ওঁ" },
+  gurmukhi: { ष: "ਸ਼", श: "ਸ਼", ळ: "ਲ਼", ऋ: "ਰਿ", "ृ": "੍ਰਿ", "ॢ": "੍ਲਿ", ऽ: "’", ॐ: "ਓਮ" },
   gujarati: {},
-  odia: { व: "ବ" },
-  telugu: {},
-  kannada: { "ँ": "ಂ" },
-  malayalam: { "ँ": "ം" },
+  odia: { व: "ବ", ॐ: "ଓଁ" },
+  telugu: { ॐ: "ఓం" },
+  kannada: { "ँ": "ಂ", ॐ: "ಓಂ" },
+  malayalam: { "ँ": "ം", ॐ: "ഓം" },
 };
 /** Bengali and Odia write य with another letter inside a word: নারায়ণ. */
 const innerYa: Partial<Record<Indic, string>> = { bengali: "য়", odia: "ୟ" };

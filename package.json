@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "node --test lib/*.test.ts",
     "audio": "node --env-file=.env scripts/make-audio.ts",
+    "timings": "node --env-file=.env scripts/make-timings.ts",
     "explain": "node --env-file=.env scripts/make-explanations.ts",
     "translate": "node --env-file=.env scripts/make-translations.ts"
   },

@@ -1,7 +1,7 @@
 # Build plan
 
 **Goal:** help someone learn the Vishnu Sahasranamam and the Hanuman Chalisa by heart, using their voice.
-**Order in the app:** Hanuman Chalisa, Vishnu Sahasranamam, Bhagavad Gita.
+**Order in the app:** Hanuman Chalisa, Vishnu Sahasranamam, Aditya Hridayam, Bhagavad Gita.
 **Rule:** finish, check and push one phase before starting the next.
 
 ## Phase 0: Foundation (25 Dec) ✅
@@ -68,6 +68,13 @@
 - [x] Ask about a verse by voice, answered only from its checked meaning
 - [ ] Questions asked by real people on real phones
 
+## Added: reading mode and the Aditya Hridayam (built 26 Dec)
+- [x] A whole text on one page, with the prayers before and after it
+- [x] Tap a word to hear it and see its meaning; one tap to learn that verse
+- [x] The Aditya Hridayam, 31 shlokas, in both modes
+- [ ] The new texts, meanings and word sounds checked by a person (`TEXTS_TO_CHECK.md`)
+- [ ] A real daily paath done on a phone
+
 ## Phase 6: Polish (28 Dec)
 - [x] Visual design, phone first (built 25 Dec, not yet tried on a real phone)
 - [x] Tested with added noise: fan, people talking, bells
@@ -88,5 +95,5 @@ Cut in this order: names and meanings beyond shloka 5, then shlokas beyond the f
 Never cut: real-voice testing, the live link, the demo video.
 
 ## Not in this version
-The Sahasranamam's opening prayers, nyasa and closing verses; meanings for all 1,000 names;
+The Sahasranamam's full opening and nyasa; playing a whole paath with each word lit up; meanings for all 1,000 names;
 accounts, Panditji routines, birth charts, pronunciation scores, reminders.
