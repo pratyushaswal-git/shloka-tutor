@@ -1,22 +1,30 @@
 import assert from "node:assert/strict";
 import { existsSync, statSync } from "node:fs";
 import { test } from "node:test";
-import { splitWords } from "./compare.ts";
+import { compare, splitWords } from "./compare.ts";
 import { everything, findReading, readings } from "./readings.ts";
 import { scripts, toScript } from "./script.ts";
 import timings from "./timings.json" with { type: "json" };
+import { books } from "./verses.ts";
 
 const titles = (id: string) => findReading(id)!.parts.map((p) => p.title);
+const aditya = books.find((b) => b.id === "aditya")!.verses;
 
 test("each reading has its prayers in the right order", () => {
   assert.deepEqual(titles("chalisa"), ["Shri Ram Stuti", "Hanuman Chalisa"]);
   assert.deepEqual(titles("sahasranamam"), ["Opening prayer", "Dhyanam", "Vishnu Sahasranamam", "Closing prayers"]);
+  assert.deepEqual(titles("aditya"), ["Gayatri mantra", "Aditya Hridayam"]);
   // Only one of its shlokas is published, so there is nothing to read through yet.
   assert.equal(findReading("gita"), undefined);
   for (const { parts } of readings) {
     const ids = parts.flatMap((p) => p.verses.map((v) => v.id));
     assert.equal(new Set(ids).size, ids.length);
   }
+});
+
+test("the Aditya Hridayam has all 31 shlokas in order, and only the last has four lines", () => {
+  assert.deepEqual(aditya.map((v) => v.id), Array.from({ length: 31 }, (_, i) => `aditya-hridayam-${i + 1}`));
+  assert.deepEqual(aditya.filter((v) => v.lines.length !== 2).map((v) => v.lines.length), [4]);
 });
 
 test("the prayers hold only Devanagari, and can be written in every script", () => {
@@ -50,5 +58,18 @@ test("the word lists of the new texts use words as they stand in the verse, so a
   for (const v of everything.filter((v) => /^(aditya|ram-stuti|gayatri)/.test(v.id))) {
     const text = ` ${v.lines.flatMap(splitWords).join(" ")} `;
     for (const { word } of v.words) assert.ok(text.includes(` ${word} `), `${v.id}: ${word}`);
+  }
+});
+
+test("a left-out word of the Aditya Hridayam is always noticed", () => {
+  for (const { id, lines } of aditya) {
+    const words = lines.flatMap(splitWords);
+    assert.ok(compare(lines, words.join(" ")).lines.flat().every((w) => w.status === "ok"), id);
+    words.forEach((word, i) => {
+      const before = words.slice(0, i).join(" ");
+      const after = words.slice(i + 1).join(" ");
+      for (const said of [`${before} ${after}`, before + after])
+        assert.ok(compare(lines, said).lines.flat().some((w) => w.status !== "ok"), `${id}: ${word}`);
+    });
   }
 });

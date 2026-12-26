@@ -1,9 +1,9 @@
 # Shloka Tutor
 
-Learn the Hanuman Chalisa, the Vishnu Sahasranamam and a Bhagavad Gita shloka by heart. Listen to a verse, recite it, and see which words you missed or changed.
+Learn the Hanuman Chalisa, the Vishnu Sahasranamam, the Aditya Hridayam and a Bhagavad Gita shloka by heart. Listen to a verse, recite it, and see which words you missed or changed.
 Or open **reading mode** for your daily paath.
 Read it in ten scripts: Devanagari, Roman, Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Odia, Tamil or Telugu.
-The Chalisa, the Gita shloka and the 94 names in the first ten shlokas of the Sahasranamam have meanings in Hindi, English and nine more languages:
+The Chalisa, the Aditya Hridayam, the Gita shloka and the 94 names in the first ten shlokas of the Sahasranamam have meanings in Hindi, English and nine more languages:
 Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. If you skip a name there, the app tells you which one.
 
 **Reading mode** shows a whole text on one page, like a book, with the prayers read before and after it. Tap any word to hear it said,
@@ -52,7 +52,9 @@ and editor's notes were removed. That file stays under the same licence.
 Gita 2.47 in `lib/gita.json` is also from Sanskrit Wikisource, under the same licence: the
 [text with Shankara's commentary](https://sa.wikisource.org/wiki/भगवद्गीताभाष्यम्_-श्रीशङ्करकृतम्) (revision 92507). The verse number and punctuation were removed.
 
-The prayers in `lib/prayers.json` are traditional. Their sources are listed at the end of each reading.
+The Aditya Hridayam in `lib/aditya.json` is [Yuddha Kanda 105](https://sa.wikisource.org/wiki/रामायणम्/युद्धकाण्डम्/सर्गः_१०५) of the Valmiki
+Ramayana on Sanskrit Wikisource, under the same licence. The verse numbers were removed, and one slip in shloka 26 (विजयिष्यति for विजयिष्यसि) was corrected
+from other copies. The prayers in `lib/prayers.json` are traditional. Their sources are listed at the end of each reading.
 
 ## Setup
 

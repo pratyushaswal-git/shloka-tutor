@@ -54,6 +54,8 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - Pratyush to approve `TEXTS_TO_CHECK.md` (kept out of git): the new meanings are Claude's drafts. Do not publish before that.
 - Nobody has listened to the cut words or the new recordings yet. Saaras recognised 47 of 61 cut words heard alone.
 - Keeping the screen on, and sound with the phone on silent, can only be checked on a real phone.
+- The new meanings in nine languages are by 105B and not checked by a person. Six that failed its review are shown in English.
+- The older README screenshots still show the row of text buttons that the list replaced.
 - The Sahasranamam prayers, and its shlokas 11 to 108, have no meanings, so none are shown.
 
 **Branches:** `reading` is on top of `ready-to-push`: first reading mode, then the Aditya Hridayam as its own commit. Not pushed.

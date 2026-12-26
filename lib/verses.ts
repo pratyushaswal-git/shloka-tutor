@@ -1,3 +1,5 @@
+import { adityaMeanings } from "./aditya-meanings.ts";
+import aditya from "./aditya.json" with { type: "json" };
 import chalisa from "./chalisa.json" with { type: "json" };
 import gita from "./gita.json" with { type: "json" };
 import { meanings } from "./meanings.ts";
@@ -35,7 +37,7 @@ export type Book = {
   verses: Verse[];
 };
 
-const allMeanings = { ...meanings, ...prayerMeanings };
+const allMeanings = { ...meanings, ...adityaMeanings, ...prayerMeanings };
 
 export function withMeaning(verse: Omit<Verse, "meaning" | "words">): Verse {
   const { hi, en, words } = allMeanings[verse.id];
@@ -63,6 +65,19 @@ export const books: Book[] = [
       licence: "CC BY-SA 4.0",
     },
     verses: sahasranamam.map((v) => ({ ...v, listenIn: "sa-IN", words: [], names: names[v.id] })),
+  },
+  {
+    id: "aditya",
+    title: "Aditya Hridayam",
+    original: "आदित्यहृदयम्",
+    about: "Agastya’s hymn to the Sun, taught to Ram before battle",
+    unit: "shlokas",
+    source: {
+      name: "Sanskrit Wikisource",
+      url: "https://sa.wikisource.org/wiki/रामायणम्/युद्धकाण्डम्/सर्गः_१०५",
+      licence: "CC BY-SA 4.0",
+    },
+    verses: aditya.map((v) => withMeaning({ ...v, listenIn: "sa-IN" })),
   },
   {
     id: "gita",
