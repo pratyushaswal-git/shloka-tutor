@@ -29,6 +29,25 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 ## Session Log
 
+### Session 15 (26 Dec 2026): own dropdowns, and slides for first-time visitors
+
+**Scope:** two requests from Pratyush, on top of the closed feature list.
+
+**Changes**
+- The browser's dropdowns are replaced by our own (`app/select.tsx`), in every place they were used.
+- Six slides on how to use the app open on the first visit (`app/tour.tsx`). Letters and meanings can be chosen on the first one.
+  Anyone with something saved on the device does not get them. The "?" next to the name opens them again.
+- On phones, the reading settings stay open while a text is playing.
+
+**Verified** (production build, simulated sizes: 320, 390 and 1280 px)
+- Slides: next, back, swipe, skip with Escape, not shown again, dark page. They fit 320 x 640 px in four scripts.
+- Dropdowns: tap, tap outside, second tap, arrow keys, typing a name, Escape, and an open list while the page scrolls with the voice.
+- The earlier checks again: a verse learnt in three steps, a missed word, a spoken question, 30 page views.
+
+**Open:** real phones, above all an iPhone. The slides are in English only.
+
+**Release:** `release/4-play`, 28 Dec, 5 PM.
+
 ### Session 14 (26 Dec 2026): Gita shlokas finished, laptop layout for reading
 
 **Changes**
