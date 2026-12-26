@@ -51,14 +51,17 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - The message for sound that cannot play, simulated. Contrast: at least 5 to 1 for all text.
 
 **Open**
-- Pratyush to approve `TEXTS_TO_CHECK.md` (kept out of git): the new meanings are Claude's drafts. Do not publish before that.
+- Pratyush approved the new texts and meanings on 26 Dec (`TEXTS_TO_CHECK.md`, kept out of git).
 - Nobody has listened to the cut words or the new recordings yet. Saaras recognised 47 of 61 cut words heard alone.
 - Keeping the screen on, and sound with the phone on silent, can only be checked on a real phone.
 - The new meanings in nine languages are by 105B and not checked by a person. Six that failed its review are shown in English.
 - The older README screenshots still show the row of text buttons that the list replaced.
 - The Sahasranamam prayers, and its shlokas 11 to 108, have no meanings, so none are shown.
 
-**Branches:** `reading` is on top of `ready-to-push`: first reading mode, then the Aditya Hridayam as its own commit. Not pushed.
+**Releases:** develop on `reading`. Pratyush asked for the pushes to be scheduled, one step at a time, with 29 Dec for final touches only.
+- `release/1-languages`, `release/2-reading` and `release/3-aditya` go live on 27 Dec (morning, evening) and 28 Dec (morning): see PLAN.md.
+- Scheduled runs merge each one into `main` from the `hackathon` folder and note it in `CHANGELOG.md`. Merge `main` back into `reading` after that.
+- `gita-waiting` stays back until its meanings are approved.
 
 ### Session 10 (26 Dec 2026): ten languages, and questions by voice
 
