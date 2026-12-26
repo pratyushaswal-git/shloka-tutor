@@ -29,6 +29,25 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 ## Session Log
 
+### Session 14 (26 Dec 2026): Gita shlokas finished, laptop layout for reading
+
+**Changes**
+- Pratyush approved the 11 Gita meanings, so there are now 12 Gita shlokas, in Learn only. Word times and nine translations made.
+- Claude read all 99 new translations and had 15 redone. Nine still had small mistakes, which Claude corrected by hand (Bengali, Gujarati,
+  Marathi, Tamil). No person who reads these languages has checked them.
+- Reading mode on laptops has a left panel like Learn (`app/reader-panel.tsx`): text, Play, text size, letters, meanings, light or dark page.
+  The right side is only the text. Asked for by Pratyush. Phones keep the bar at the top.
+- Changing the text size or letters keeps the reader's place.
+- Fixed: on Android, "Aa" closed as soon as it was opened partway down a text. It now opens over the text. Also added to `release/2-reading`.
+
+**Verified** (production build, simulated phone and laptop sizes)
+- Saved recordings of all 12 Gita shlokas: every word right. Questions about two were answered, and an unrelated one was declined.
+- The panel at 1024, 1280 and 1440 px, light and dark, while playing, and with a word tapped. Place kept on phone and laptop.
+
+**Open:** nobody has recited the new shlokas or listened to their recordings yet. `gita-waiting` is no longer needed.
+
+**Release:** `release/4-play`, 28 Dec, 5 PM. Name the Gita shlokas and the laptop layout in the changelog too.
+
 ### Session 13 (26 Dec 2026): the app is complete on this computer
 
 **Scope:** finish the last development work, then only fixes.
