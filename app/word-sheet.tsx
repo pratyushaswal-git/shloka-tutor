@@ -93,7 +93,7 @@ export function WordSheet(props: {
       tabIndex={-1}
       role="dialog"
       aria-label={word ? `${write(word)}, ${verse.title}` : verse.title}
-      className="fixed inset-x-0 bottom-0 z-20 mx-auto max-h-[55dvh] max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl bg-card px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink outline-none shadow-[0_-0.5rem_2.5rem_rgb(0_0_0/0.22)]"
+      className="fixed inset-x-0 bottom-0 z-20 lg:left-[26rem] mx-auto max-h-[55dvh] max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl bg-card px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink outline-none shadow-[0_-0.5rem_2.5rem_rgb(0_0_0/0.22)]"
     >
       <div className="flex items-start justify-between gap-3">
         {word ? (

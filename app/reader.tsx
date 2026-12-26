@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Fragment, memo, useEffect, useRef, useState, type MouseEvent } from "react";
+import { Fragment, memo, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { splitWords } from "@/lib/compare";
 import type { Span } from "@/lib/playback";
 import { findReading, readings } from "@/lib/readings";
 import { scriptCodes, toScript, type Script } from "@/lib/script";
 import type { Book, Verse } from "@/lib/verses";
 import { Mode } from "./mode";
+import { ReaderPanel } from "./reader-panel";
 import { ReaderSettings } from "./reader-settings";
 import { getSaved, save, textSizes, today, useSaved, useToday } from "./saved";
 import { Select } from "./select";
@@ -96,7 +97,9 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
   const [moving, setMoving] = useState(false);
   const [barHidden, setBarHidden] = useState(false);
   const text = useRef<HTMLDivElement>(null);
+  const header = useRef<HTMLElement>(null);
   const openedAt = useRef(0);
+  const lastY = useRef(0);
   const all = parts.flatMap((p) => p.verses);
   const paath = usePaath(book.title, all, timings);
   const { spoken } = paath;
@@ -139,13 +142,13 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
   });
   // Reading on puts the help away, and hides the bar until the reader scrolls back.
   useEffect(() => {
-    let last = window.scrollY;
+    lastY.current = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      if (Math.abs(y - last) > 6) {
-        setBarHidden(y > last && y > 120);
-        if (y > last) setSettings(false);
-        last = y;
+      if (Math.abs(y - lastY.current) > 6) {
+        setBarHidden(y > lastY.current && y > 120);
+        if (y > lastY.current) setSettings(false);
+        lastY.current = y;
       }
       if (Math.abs(y - openedAt.current) > 90) {
         openedAt.current = Infinity;
@@ -210,15 +213,40 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
     };
   }, []);
 
+  /** The first verse that starts below the bar, or below the top of the screen where there is no bar. */
+  const firstSeen = () => {
+    const bar = Math.max(header.current!.getBoundingClientRect().bottom - 8, 0);
+    return [...text.current!.querySelectorAll<HTMLElement>("[data-verse]")].find((v) => v.getBoundingClientRect().top >= bar);
+  };
+
+  // Bigger text or longer letters push the page down, so put the verse being read back where it was.
+  const held = useRef<{ verse: HTMLElement; top: number } | null>(null);
+  function holdPlace() {
+    const verse = window.scrollY > 0 ? firstSeen() : undefined;
+    held.current = verse ? { verse, top: verse.getBoundingClientRect().top } : null;
+  }
+  useLayoutEffect(() => {
+    const from = held.current;
+    if (!from) return;
+    held.current = null;
+    const putBack = () => {
+      window.scrollBy({ top: from.verse.getBoundingClientRect().top - from.top, behavior: "instant" });
+      lastY.current = window.scrollY;
+    };
+    putBack();
+    // New letters may bring a new font, which arrives a moment later. By then the reader may have moved on.
+    const y = window.scrollY;
+    document.fonts.ready.then(() => requestAnimationFrame(() => Math.abs(window.scrollY - y) < 2 && putBack()));
+  }, [textSize, script]);
+
   function playOrPause() {
     if (paath.playing) return paath.pause();
     close();
     setSettings(false);
     following.current = true;
     if (spoken) return paath.resume();
-    // From the first verse that can be seen whole below the bar.
-    const seen = [...text.current!.querySelectorAll("[data-verse]")].findIndex((v) => v.getBoundingClientRect().top > 60);
-    paath.playFrom(Math.max(seen, 0));
+    const from = firstSeen()?.dataset.verse;
+    paath.playFrom(Math.max(all.findIndex((v) => v.id === from), 0));
   }
 
   function tap(e: MouseEvent) {
@@ -239,8 +267,21 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
   }
 
   return (
-    <div data-book={id} data-dark={dark || undefined} className="min-h-dvh bg-ground text-ink">
-      <header className={`sticky top-0 z-10 bg-ground transition-transform duration-200 ${barHidden ? "-translate-y-full focus-within:translate-y-0" : ""}`}>
+    <div data-book={id} data-dark={dark || undefined} className="min-h-dvh bg-ground text-ink lg:grid lg:grid-cols-[26rem_1fr]">
+      <ReaderPanel
+        book={book}
+        original={parts.find((p) => p.verses.some((v) => book.verses.includes(v)))!.original}
+        dark={dark}
+        spoken={spoken ? all[spoken.index] : undefined}
+        playing={paath.playing}
+        failed={paath.failed}
+        place={place}
+        onPlay={playOrPause}
+        onStop={paath.stop}
+        onBook={(to) => router.push(`/read/${to}`)}
+        beforeChange={holdPlace}
+      />
+      <header ref={header} className={`sticky top-0 z-10 bg-ground lg:hidden transition-transform duration-200 ${barHidden ? "-translate-y-full focus-within:translate-y-0" : ""}`}>
         <div className="mx-auto max-w-2xl px-4 pt-3">
           <div className="flex items-center justify-between pb-2">
             <Mode mode="read" book={id} />
@@ -263,21 +304,26 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
               Aa
             </button>
           </div>
-          {settings && <ReaderSettings />}
-        </div>
+          </div>
+        {/* Over the text: pushing the page down would count as scrolling, which closes this. */}
+        {settings && (
+          <div className="absolute inset-x-0 top-full bg-ground shadow-[0_1rem_1.5rem_rgb(0_0_0/0.18)]" onClickCapture={holdPlace} onChangeCapture={holdPlace}>
+            <div className="mx-auto max-w-2xl px-4 pt-1"><ReaderSettings /></div>
+          </div>
+        )}
       </header>
 
-      <main className={`mx-auto max-w-3xl px-4 pt-3 ${tapped ? "pb-[60dvh]" : spoken ? "pb-36" : "pb-16"}`} onClick={() => settings && setSettings(false)}>
+      <main className={`mx-auto w-full max-w-3xl px-4 pt-3 ${tapped ? "pb-[60dvh]" : spoken ? "pb-36" : "pb-16"}`} onClick={() => settings && setSettings(false)}>
         <h1 className="sr-only">{book.title}</h1>
-        <div className="mx-auto flex max-w-sm">
+        <div className="mx-auto flex max-w-sm lg:hidden">
           <Select label="Text" options={readings.map((r) => ({ id: r.book.id, label: r.book.title }))} value={id} onChange={(to) => router.push(`/read/${to}`)} />
         </div>
         {place && (
-          <a href={`#${place.id}`} className="mx-auto mt-3 flex min-h-12 w-fit items-center rounded-full border-2 border-deep px-5 pt-[0.2em] font-medium text-deep">
+          <a href={`#${place.id}`} className="mx-auto mt-3 flex min-h-12 w-fit lg:hidden items-center rounded-full border-2 border-deep px-5 pt-[0.2em] font-medium text-deep">
             Continue from {place.title}
           </a>
         )}
-        <div ref={text} onClick={tap} className="text-center font-verse leading-[1.85] text-balance wrap-anywhere" style={{ fontSize: `${textSizes[textSize]}rem` }}>
+        <div ref={text} onClick={tap} className="text-center font-verse leading-[1.85] text-balance wrap-anywhere [overflow-anchor:none]" style={{ fontSize: `${textSizes[textSize]}rem` }}>
           {parts.map((part) => (
             <section key={part.title} aria-label={part.title}>
               <h2 className="pt-[1.6em] pb-[0.5em] leading-tight text-deep">
@@ -322,7 +368,7 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
       </main>
 
       {spoken && !tapped && (
-        <div className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm rounded-3xl bg-card p-2 text-ink shadow-[0_0.25rem_1.5rem_rgb(0_0_0/0.25)]">
+        <div className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm rounded-3xl bg-card lg:hidden p-2 text-ink shadow-[0_0.25rem_1.5rem_rgb(0_0_0/0.25)]">
           <div className="flex items-center gap-3">
             <button className="flex min-h-12 items-center gap-2 rounded-full bg-deep px-5 font-medium text-ground" onClick={playOrPause}>
               <PlayIcon on={paath.playing} />{paath.playing ? "Pause" : "Continue"}
