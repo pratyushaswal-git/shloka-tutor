@@ -8,6 +8,7 @@ Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
 
 **Reading mode** shows a whole text on one page, like a book, with the prayers read before and after it. Tap any word to hear it said,
 slowly if you like, and to see what it means. Scroll on, and the help goes away. Text size, letters and a dark page are under "Aa".
+Or press **Play**: the whole text is recited, and each word lights up as it is said.
 
 **Ask about a verse with your voice**, in any of those languages, and hear the answer. It answers only from the checked meaning of that verse,
 and says so when the meaning does not cover your question.
@@ -31,7 +32,7 @@ Built for the Sarvam Year-End Hackathon, "Learn a New Skill" track.
 - **Bulbul** (`bulbul:v4-flash`, voice `ishita_hi_devotional`) reads the verse aloud. The audio is made once by `npm run audio` and saved in `public/audio`.
   It also speaks the answers to questions, in the language you choose.
 - **Saaras** (`saaras:v4`, verbatim) writes down what you recited, in Hindi or Sanskrit.
-  Its word times also show where each word is in a recording, so one tap plays just that word (`npm run timings`, saved in `lib/timings.json`).
+  Its word times also show where each word is in a recording, so one tap plays just that word, and words light up while a text plays (`npm run timings`, saved in `lib/timings.json`).
 - **Sarvam 105B** (`sarvam-105b`) explains many of the Chalisa verses simply, using only the meaning and word list in `lib/meanings.ts`.
   Explanations are made by `npm run explain`, saved in `lib/explanations.json`, and labelled as AI-written.
   It also translated the meanings into nine languages (`npm run translate`, saved in `public/meanings`). A second pass reviews each one,

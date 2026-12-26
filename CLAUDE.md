@@ -29,6 +29,27 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 ## Session Log
 
+### Session 12 (26 Dec 2026): play a whole paath
+
+**Scope:** Pratyush chose this as the last feature before the submission.
+
+**Changes**
+- Play in reading mode recites from the first verse on the screen to the end (`app/use-paath.ts`), and each word lights up (`lib/playback.ts`).
+- The page scrolls with the voice. If the reader scrolls away it stays where they put it, until the spoken word is back in view.
+- Tapping a word pauses the recitation and gives the usual help. Continue goes on from the same word.
+- The next recording is fetched early. There is a 0.7 second breath between verses, because the recordings end with the last word.
+
+**Verified**
+- A test plays every recording's times: every word lights up, in order.
+- In a browser: pause and continue (also between two verses), tapping a word, scrolling away and back, pausing from outside the page,
+  a sound that cannot play, and the Aditya Hridayam to its end (fast-forwarded). Looked at 320 px dark, 375 px and laptop width.
+
+**Open**
+- Nobody has listened to a whole text yet. Whether the light matches the voice needs a person's eyes and ears.
+- Real phones: playing on by itself, headphones, and a locked screen. On a locked screen it skips the breath, so the phone does not stop it.
+
+**Release:** `release/4-play`, scheduled for 28 Dec, 5 PM.
+
 ### Session 11 (26 Dec 2026): reading mode, and the Aditya Hridayam
 
 **Scope:** Pratyush wants to use the app for their own daily paath: read a whole text, and tap a hard word for help.

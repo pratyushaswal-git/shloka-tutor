@@ -73,6 +73,7 @@
 - [x] Tap a word to hear it and see its meaning; one tap to learn that verse
 - [x] The Aditya Hridayam, 31 shlokas, in both modes
 - [x] The new texts and meanings checked by a person
+- [x] Play a whole text, with each word lit up as it is said
 - [ ] The word sounds checked by ear
 - [ ] A real daily paath done on a phone
 
@@ -96,7 +97,8 @@ Development goes on locally. Each release is tested, pushed, checked on the live
 - [ ] 27 Dec, morning: ten languages, and questions by voice
 - [ ] 27 Dec, evening: reading mode with the Chalisa and the Sahasranamam
 - [ ] 28 Dec, morning: the Aditya Hridayam
-- [ ] 28 Dec, evening: the 11 Gita shlokas, if their meanings are approved, and fixes from real phones
+- [ ] 28 Dec, evening: playing a whole text with words lit up, and fixes from real phones
+- [ ] The 11 Gita shlokas, only if their meanings are approved by then
 - [ ] 29 Dec: final touches only (screenshots, demo video link, last check), then the final submission
 
 ## If time runs short
@@ -104,5 +106,5 @@ Cut in this order: names and meanings beyond shloka 5, then shlokas beyond the f
 Never cut: real-voice testing, the live link, the demo video.
 
 ## Not in this version
-The Sahasranamam's full opening and nyasa; playing a whole paath with each word lit up; meanings for all 1,000 names;
+The Sahasranamam's full opening and nyasa; meanings for all 1,000 names;
 accounts, Panditji routines, birth charts, pronunciation scores, reminders.

@@ -45,6 +45,12 @@ function useWordMeaning({ verse, position }: Tapped) {
   };
 }
 
+export const PlayIcon = ({ on }: { on: boolean }) => (
+  <svg aria-hidden viewBox="0 0 16 16" className="-mt-[0.2em] size-3.5 fill-current">
+    <path d={on ? "M3 2h3.5v12H3zM9.5 2H13v12H9.5z" : "M3 1.5v13l11-6.5z"} />
+  </svg>
+);
+
 /** Help with one word. It sits over the bottom of the page, so the text behind it stays where it was. */
 export function WordSheet(props: {
   tapped: Tapped;
@@ -72,17 +78,12 @@ export function WordSheet(props: {
   }, [tapped]);
 
   const button = "flex min-h-12 items-center justify-center gap-2 rounded-full px-4 font-medium";
-  const icon = (on: boolean) => (
-    <svg aria-hidden viewBox="0 0 16 16" className="-mt-[0.2em] size-3.5 fill-current">
-      <path d={on ? "M3 2h3.5v12H3zM9.5 2H13v12H9.5z" : "M3 1.5v13l11-6.5z"} />
-    </svg>
-  );
   const control = (what: "word" | "slow" | "verse", label: string, look: string) => (
     <button
       className={`${button} ${look}`}
       onClick={() => (audio.playing === what ? audio.stop() : audio.play(verse.id, what, props.span))}
     >
-      {icon(audio.playing === what)}{label}
+      <PlayIcon on={audio.playing === what} />{label}
     </button>
   );
 

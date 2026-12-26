@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, statSync } from "node:fs";
 import { test } from "node:test";
 import { compare, splitWords } from "./compare.ts";
+import { wordsAt, type Span } from "./playback.ts";
 import { everything, findReading, readings } from "./readings.ts";
 import { scripts, toScript } from "./script.ts";
 import timings from "./timings.json" with { type: "json" };
@@ -72,4 +73,20 @@ test("a left-out word of the Aditya Hridayam is always noticed", () => {
         assert.ok(compare(lines, said).lines.flat().some((w) => w.status !== "ok"), `${id}: ${word}`);
     });
   }
+});
+
+test("while a verse plays, every word lights up, in order", () => {
+  const all = timings as unknown as Record<string, Span[]>;
+  for (const v of everything) {
+    const spans = all[v.id];
+    const lit: number[] = [];
+    for (let t = 0; t < spans.at(-1)![1]; t += 1 / 60) {
+      const now = wordsAt(spans, t);
+      if (now) for (let i = now[0]; i <= now[1]; i++) if (lit.at(-1) !== i && !lit.includes(i)) lit.push(i);
+    }
+    assert.deepEqual(lit, spans.map((_, i) => i), v.id);
+  }
+  assert.equal(wordsAt([[0.5, 1]], 0.2), null);
+  assert.equal(wordsAt([[0.5, 1], [3, 4]], 2), null, "dark in a long pause");
+  assert.deepEqual(wordsAt([[0, 1], [1, 2], [1, 2]], 1.5), [1, 2], "joined words light up together");
 });
