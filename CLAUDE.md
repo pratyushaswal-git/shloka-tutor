@@ -54,7 +54,18 @@ and count only when a feature really uses them.
 - No real person or real phone has tried the questions yet.
 - The account allows 60 chat requests a minute in all, so many people asking at once would see "Please ask again".
 - `gita-waiting` needs `npm run translate` once its meanings are approved; until then one test fails there.
-- The Sahasranamam and the new design were pushed as 8b43dc7 on 26 Dec, and the live checker marked shloka 1 fully right.
+
+**Where things stand (26 Dec, afternoon)**
+- Live: 8b43dc7, the Sahasranamam and the new design. The live checker marked a saved recording of shloka 1 fully right.
+- Local branch `ready-to-push`: this session's work on top of that. Not pushed. Pratyush will say when.
+- Local branch `gita-waiting`: the same, plus the 11 Gita shlokas, waiting for their meanings to be approved.
+
+**Next**
+1. Pratyush tries a few questions on the local app, then says push. Then check the live site with a real question.
+2. New leaderboard update after that push: Saaras, Bulbul, Sarvam 105B, Dictate, Prism. Only Saaras has been counted so far.
+   Our guess: the live app called only Saaras, and the others ran in scripts.
+3. A commit pushed on each of 27, 28 and 29 Dec keeps the daily points.
+4. Still to do: demo video, a phone test, 3 to 5 testers, readers for the new languages, and the final submission on 29 Dec.
 
 ### Session 9 (26 Dec 2026): background noise, README screenshots
 
