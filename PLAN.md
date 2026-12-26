@@ -94,7 +94,7 @@
 
 ## Releases
 Development goes on locally. Each release is tested, pushed, checked on the live site, and noted in `CHANGELOG.md`.
-- [ ] 27 Dec, morning: ten languages, and questions by voice
+- [x] 26 Dec, evening: ten languages, and questions by voice
 - [ ] 27 Dec, evening: reading mode with the Chalisa and the Sahasranamam
 - [ ] 28 Dec, morning: the Aditya Hridayam
 - [ ] 28 Dec, evening: playing a whole text with words lit up, and fixes from real phones

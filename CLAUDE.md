@@ -82,7 +82,8 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - The Sahasranamam prayers, and its shlokas 11 to 108, have no meanings, so none are shown.
 
 **Releases:** develop on `reading`. Pratyush asked for the pushes to be scheduled, one step at a time, with 29 Dec for final touches only.
-- `release/1-languages`, `release/2-reading` and `release/3-aditya` go live on 27 Dec (morning, evening) and 28 Dec (morning): see PLAN.md.
+- `release/1-languages` went live on 26 Dec, 9:30 PM, because Pratyush asked for it early. A saved recitation (9 of 9) and a spoken question worked on the live site.
+- `release/2-reading` and `release/3-aditya` go live on 27 Dec (evening) and 28 Dec (morning): see PLAN.md.
 - Scheduled runs merge each one into `main` from the `hackathon` folder and note it in `CHANGELOG.md`. Merge `main` back into `reading` after that.
 - `gita-waiting` stays back until its meanings are approved.
 
