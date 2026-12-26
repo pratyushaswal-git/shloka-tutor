@@ -11,6 +11,7 @@ import { Mode } from "./mode";
 import { Recital } from "./recital";
 import { save, useSaved } from "./saved";
 import { Select } from "./select";
+import { Tour, TourButton } from "./tour";
 import { VersePicker } from "./verse-picker";
 
 export function Tutor() {
@@ -40,10 +41,13 @@ export function Tutor() {
 
   return (
     <div data-book={book.id} className="min-h-dvh bg-ground text-ink lg:grid lg:grid-cols-[26rem_1fr]">
+      <Tour />
       <header className="bg-deep text-white lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
         <div className="mx-auto max-w-md px-4 pt-4 pb-5 lg:pt-8">
           <div className="mb-3 flex items-center justify-between gap-3 pl-1">
-            <h1 className="text-lg font-semibold">Shloka Tutor</h1>
+            <h1 className="mr-auto text-lg font-semibold whitespace-nowrap">Shloka Tutor</h1>
+            {/* No room on the narrowest phones, which have a link at the end of the page. */}
+            <TourButton className="hidden min-[360px]:grid" />
             <Mode mode="learn" book={book.id} panel />
           </div>
           <div className="flex">
@@ -97,6 +101,7 @@ export function Tutor() {
               Read the full text from here <span aria-hidden className="text-deep">→</span>
             </Link>
           )}
+          <button className="min-h-11 text-left font-medium text-deep min-[360px]:hidden" onClick={() => save({ toured: false })}>How to use this app</button>
           {book.source && (
             <p className="text-sm text-ink/75">
               Text from <a className="underline" href={book.source.url}>{book.source.name}</a>, {book.source.licence}

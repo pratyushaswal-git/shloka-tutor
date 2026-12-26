@@ -12,6 +12,7 @@ import { ReaderPanel } from "./reader-panel";
 import { ReaderSettings } from "./reader-settings";
 import { getSaved, save, textSizes, today, useSaved, useToday } from "./saved";
 import { Select } from "./select";
+import { Tour } from "./tour";
 import { usePaath } from "./use-paath";
 import { useWordAudio } from "./use-word-audio";
 import { PlayIcon, WordSheet, type Tapped } from "./word-sheet";
@@ -140,6 +141,7 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
   useEffect(() => {
     stopSound.current = stop;
   });
+  const following = useRef(true);
   // Reading on puts the help away, and hides the bar until the reader scrolls back.
   useEffect(() => {
     lastY.current = window.scrollY;
@@ -147,7 +149,9 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
       const y = window.scrollY;
       if (Math.abs(y - lastY.current) > 6) {
         setBarHidden(y > lastY.current && y > 120);
-        if (y > lastY.current) setSettings(false);
+        // Not when it is the voice that moves the page.
+        const byVoice = following.current && document.querySelector("[data-said]");
+        if (y > lastY.current && !byVoice) setSettings(false);
         lastY.current = y;
       }
       if (Math.abs(y - openedAt.current) > 90) {
@@ -175,7 +179,6 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
   }, [tapped]);
 
   // The page follows the voice, but only while the reader does too: once they scroll away, it leaves them alone.
-  const following = useRef(true);
   useEffect(() => {
     if (!spoken?.words) return;
     const word = document.querySelector("[data-said]");
@@ -268,6 +271,7 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
 
   return (
     <div data-book={id} data-dark={dark || undefined} className="min-h-dvh bg-ground text-ink lg:grid lg:grid-cols-[26rem_1fr]">
+      <Tour />
       <ReaderPanel
         book={book}
         original={parts.find((p) => p.verses.some((v) => book.verses.includes(v)))!.original}
@@ -281,7 +285,7 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
         onBook={(to) => router.push(`/read/${to}`)}
         beforeChange={holdPlace}
       />
-      <header ref={header} className={`sticky top-0 z-10 bg-ground lg:hidden transition-transform duration-200 ${barHidden ? "-translate-y-full focus-within:translate-y-0" : ""}`}>
+      <header ref={header} className={`sticky top-0 z-10 bg-ground lg:hidden transition-transform duration-200 ${barHidden && !settings ? "-translate-y-full focus-within:translate-y-0" : ""}`}>
         <div className="mx-auto max-w-2xl px-4 pt-3">
           <div className="flex items-center justify-between pb-2">
             <Mode mode="read" book={id} />

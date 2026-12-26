@@ -5,6 +5,7 @@ import type { Book, Verse } from "@/lib/verses";
 import { Mode } from "./mode";
 import { ReaderSettings } from "./reader-settings";
 import { Select } from "./select";
+import { TourButton } from "./tour";
 import { PlayIcon } from "./word-sheet";
 
 /** On a laptop: everything but the text, in a panel like the one in learning mode. Phones have the bar at the top instead. */
@@ -33,7 +34,8 @@ export function ReaderPanel(props: {
     >
       <div className="mx-auto max-w-md px-4 pt-8 pb-5">
         <div className="mb-3 flex items-center justify-between gap-3 pl-1">
-          <p className="text-lg font-semibold">Shloka Tutor</p>
+          <p className="mr-auto text-lg font-semibold">Shloka Tutor</p>
+          <TourButton className="grid" />
           <Mode mode="read" book={book.id} panel />
         </div>
         <div className="flex">
