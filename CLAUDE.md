@@ -27,6 +27,28 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 ## Session Log
 
+### Session 9 (26 Dec 2026): background noise, README screenshots
+
+**Scope:** make the app dependable and prepare the submission. Pratyush chose not to add more Sarvam products: the leaderboard counts 3, and the app uses 3.
+
+**Changes**
+- When more than a quarter of a verse is missed, the app also suggests a quieter place or holding the phone closer.
+- Screenshots in `docs/`, shown in the README. The progress in them is sample data.
+
+**Verified: 36 noisy copies of 12 saved recordings, checked by Saaras**
+
+| Noise | Mild (15 dB) | Medium (7 dB) | As loud as the voice (0 dB) |
+|---|---|---|---|
+| Fan | 39 of 41 words | 39 of 41 | 28 of 41 |
+| People talking | 31 of 31 | 31 of 31 | 27 of 31 |
+| Bells | 36 of 36 | 36 of 36 | 36 of 36 |
+
+- 4 readings with a word left out, at 3 noise levels: the missing word was caught all 12 times.
+- `lib/compare.ts` was not changed. Loosening it could hide real mistakes.
+
+**Open**
+- The noise and the voice were both computer-made. A real person in a real noisy room is still untested.
+
 ### Session 8 (built 25 Dec 2026): visual design
 
 **Scope:** the look of the app, phone first. Nothing pushed.

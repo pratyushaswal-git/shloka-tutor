@@ -63,15 +63,16 @@
 
 ## Phase 6: Polish (28 Dec)
 - [x] Visual design, phone first (built 25 Dec, not yet tried on a real phone)
-- [ ] Tested with real background noise
-- [ ] Clear messages for no microphone, silence and a lost connection
+- [x] Tested with added noise: fan, people talking, bells
+- [ ] Tested in a real noisy room
+- [x] Clear messages for no microphone, silence and a lost connection
 - [ ] Tried by 3 to 5 people, and their biggest problems fixed
 
 **Done when:** a new user finishes one verse without help.
 
 ## Phase 7: Submit (29 Dec)
 - [ ] No new features; fixes only
-- [ ] README with setup steps, screenshots and live link
+- [x] README with setup steps, screenshots and live link
 - [ ] Demo video
 - [ ] Final submission sent well before midnight IST
 

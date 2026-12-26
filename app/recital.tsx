@@ -161,7 +161,7 @@ export function Recital(props: {
               if (checked && checked.status !== "ok")
                 return (
                   <span key={w}>
-                    <button className="inline-flex flex-col items-center rounded-lg bg-white px-2 pt-0! align-baseline" onClick={() => countAsRight(position)}>
+                    <button className="my-1 inline-flex flex-col items-center rounded-lg bg-white px-2 pt-0! align-baseline" onClick={() => countAsRight(position)}>
                       <span className={styles[checked.status]}>{write(word)}</span>
                       <span lang="en" className="pb-1 font-sans text-sm leading-tight text-ink/80">
                         {checked.status === "missed" ? "missed" : `heard ${write(checked.heard ?? "")}`}
@@ -209,6 +209,10 @@ export function Recital(props: {
               </div>
             )}
             {missed.length > 0 && <p className="text-ink/80">Marked wrongly? Tap the word to count it as right.</p>}
+            {/* In tests, only noise as loud as the voice spoiled this much of a verse. */}
+            {missed.length > count / 4 && (
+              <p className="text-ink/80">Said more than this? Try a quieter place, or hold the phone closer.</p>
+            )}
             <p className="text-base text-ink/80">
               Saaras heard: <span lang={lang} className="font-verse">{write(result.transcript.replace(/[।॥]/g, ""))}</span>
             </p>

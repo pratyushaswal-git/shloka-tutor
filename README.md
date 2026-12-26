@@ -10,6 +10,13 @@ Built for the Sarvam Year-End Hackathon, "Learn a New Skill" track.
 
 **Try it:** https://shloka-tutor.vercel.app/
 
+<p>
+  <img src="docs/phone-sahasranamam.jpg" width="240" alt="Vishnu Sahasranamam on a phone, with 108 beads showing progress">
+  <img src="docs/phone-missed-word.jpg" width="240" alt="A Chalisa verse recited from memory, with the missed word marked">
+</p>
+
+![The Hanuman Chalisa on a laptop, with one missed word marked](docs/laptop-chalisa.jpg)
+
 ## Sarvam products used
 
 - **Bulbul** (`bulbul:v4-flash`, voice `ishita_hi_devotional`) reads the verse aloud. The audio is made once by `npm run audio` and saved in `public/audio`.
