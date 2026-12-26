@@ -45,7 +45,7 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
   a sound that cannot play, and the Aditya Hridayam to its end (fast-forwarded). Looked at 320 px dark, 375 px and laptop width.
 
 **Open**
-- Nobody has listened to a whole text yet. Whether the light matches the voice needs a person's eyes and ears.
+- Pratyush listened on 26 Dec: the light matches the voice. They closed the feature list: only fixes from here.
 - Real phones: playing on by itself, headphones, and a locked screen. On a locked screen it skips the breath, so the phone does not stop it.
 
 **Release:** `release/4-play`, scheduled for 28 Dec, 5 PM.
