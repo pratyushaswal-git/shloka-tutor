@@ -2,11 +2,12 @@
 
 import { useSyncExternalStore } from "react";
 import type { Progress } from "@/lib/progress";
-import type { Script } from "@/lib/script";
-import { findVerse, type Language } from "@/lib/verses";
+import { findLanguage, type LanguageId } from "@/lib/languages";
+import { scripts, type Script } from "@/lib/script";
+import { findVerse } from "@/lib/verses";
 
 /** Everything we remember, kept only on this device. */
-export type Saved = { verseId: string; script: Script; language: Language; progress: Progress };
+export type Saved = { verseId: string; script: Script; language: LanguageId; progress: Progress };
 
 const KEY = "shloka-tutor";
 const initial: Saved = { verseId: "hanuman-chalisa-1", script: "devanagari", language: "hi", progress: {} };
@@ -19,6 +20,8 @@ function read(): Saved {
   try {
     current = { ...initial, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") } as Saved;
     if (!findVerse(current.verseId)) current.verseId = initial.verseId;
+    if (!findLanguage(current.language)) current.language = initial.language;
+    if (!scripts.some((s) => s.id === current!.script)) current.script = initial.script;
   } catch {
     current = initial;
   }

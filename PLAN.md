@@ -61,6 +61,13 @@
 - [x] 11 more well-known shlokas, 12 in all, with audio checked by Saaras (kept back until the next line is done)
 - [ ] Their meanings checked by a person
 
+## Added: ten languages and questions (26 Dec)
+- [x] Verses in ten scripts, by fixed rules
+- [x] Meanings and names in nine more languages, by Sarvam 105B, labelled as not checked by a person
+- [ ] Each language checked by someone who reads it
+- [x] Ask about a verse by voice, answered only from its checked meaning
+- [ ] Questions asked by real people on real phones
+
 ## Phase 6: Polish (28 Dec)
 - [x] Visual design, phone first (built 25 Dec, not yet tried on a real phone)
 - [x] Tested with added noise: fan, people talking, bells

@@ -1,8 +1,12 @@
 # Shloka Tutor
 
 Learn the Hanuman Chalisa, the Vishnu Sahasranamam and a Bhagavad Gita shloka by heart. Listen to a verse, recite it, and see which words you missed or changed.
-Read it in Devanagari, Roman or Tamil letters. The Chalisa and Gita have meanings in Hindi and English,
-and so do the 94 names in the first ten shlokas of the Sahasranamam. If you skip a name there, the app tells you which one.
+Read it in ten scripts: Devanagari, Roman, Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Odia, Tamil or Telugu.
+The Chalisa, the Gita shloka and the 94 names in the first ten shlokas of the Sahasranamam have meanings in Hindi, English and nine more languages:
+Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. If you skip a name there, the app tells you which one.
+
+**Ask about a verse with your voice**, in any of those languages, and hear the answer. It answers only from the checked meaning of that verse,
+and says so when the meaning does not cover your question.
 
 Each verse has three steps: read along, fill the gaps, then recite from memory. Words you miss come back for practice.
 Progress is saved only on your device.
@@ -20,9 +24,16 @@ Built for the Sarvam Year-End Hackathon, "Learn a New Skill" track.
 ## Sarvam products used
 
 - **Bulbul** (`bulbul:v4-flash`, voice `ishita_hi_devotional`) reads the verse aloud. The audio is made once by `npm run audio` and saved in `public/audio`.
+  It also speaks the answers to questions, in the language you choose.
 - **Saaras** (`saaras:v4`, verbatim) writes down what you recited, in Hindi or Sanskrit.
 - **Sarvam 105B** (`sarvam-105b`) explains many of the Chalisa verses simply, using only the meaning and word list in `lib/meanings.ts`.
   Explanations are made by `npm run explain`, saved in `lib/explanations.json`, and labelled as AI-written.
+  It also translated the meanings into nine languages (`npm run translate`, saved in `public/meanings`). A second pass reviews each one,
+  but no person has checked them, and the app says so. Its chat version (`sarvam-105b-conversations`) answers questions live.
+- **Dictate** writes down your question, without the "um"s.
+- **Prism** (`sarvam-prism`) checks each answer against the verse's meaning. An answer it does not support is not shown.
+
+How a question is answered: `app/api/ask/route.ts` and `lib/ask.ts`.
 
 It checks words, not pronunciation: vowel length and similar sounds are not judged.
 
@@ -44,5 +55,5 @@ Needs Node.js 24 or later and a Sarvam API key.
 3. `npm run dev`, then open http://localhost:3000
 
 `npm test` runs the tests. They need no key. After adding a verse to `lib/verses.ts` and
-`lib/meanings.ts`, run `npm run audio` and `npm run explain`, and read the new
+`lib/meanings.ts`, run `npm run audio`, `npm run explain` and `npm run translate`, and read the new
 explanation before publishing it.
