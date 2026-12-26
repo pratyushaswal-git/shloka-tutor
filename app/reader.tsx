@@ -196,8 +196,13 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
               Aa
             </button>
           </div>
-          {settings && <ReaderSettings />}
         </div>
+        {/* Over the text: pushing the page down would count as scrolling, which closes this. */}
+        {settings && (
+          <div className="absolute inset-x-0 top-full bg-ground shadow-[0_1rem_1.5rem_rgb(0_0_0/0.18)]">
+            <div className="mx-auto max-w-2xl px-4 pt-1"><ReaderSettings /></div>
+          </div>
+        )}
       </header>
 
       <main className={`mx-auto max-w-3xl px-4 pt-3 ${tapped ? "pb-[60dvh]" : "pb-16"}`} onClick={() => settings && setSettings(false)}>
