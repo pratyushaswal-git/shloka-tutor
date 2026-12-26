@@ -1,19 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { splitWords, type Comparison, type WordResult } from "@/lib/compare";
+import { languages, type LanguageId } from "@/lib/languages";
 import { missedNames } from "@/lib/names";
 import { afterRecital, hiddenWords, progressOf, steps, type Step, type VerseProgress } from "@/lib/progress";
-import { scripts, toScript } from "@/lib/script";
+import { scriptCodes, scripts, toScript, type Script } from "@/lib/script";
 import type { Verse } from "@/lib/verses";
-import { Choice } from "./choice";
+import { Ask } from "./ask";
 import { Meaning } from "./meaning";
 import { getSaved, save, useSaved } from "./saved";
+import { Select } from "./select";
+import { nameMeaning, useTranslations } from "./translations";
+import { MAX_MS, pauseAudio, useRecorder } from "./use-recorder";
 
 type Result = Comparison & { transcript: string; before: VerseProgress };
-
-// Saaras accepts up to 30 seconds per request.
-const MAX_MS = 28_000;
 
 const styles: Record<WordResult["status"], string> = {
   ok: "text-correct",
@@ -27,6 +28,10 @@ const hints: Record<Step, string> = {
   memory: "Recite the whole verse from memory.",
 };
 
+const languageOf: Partial<Record<Script, LanguageId>> = {
+  bengali: "bn", gujarati: "gu", gurmukhi: "pa", kannada: "kn", malayalam: "ml", odia: "od", tamil: "ta", telugu: "te",
+};
+
 const missedIn = (lines: WordResult[][]) => lines.flat().flatMap((w, i) => (w.status === "ok" ? [] : [i]));
 
 export function Recital(props: {
@@ -38,22 +43,13 @@ export function Recital(props: {
 }) {
   const { verse, step } = props;
   const { script, progress, language } = useSaved();
-  const [state, setState] = useState<"idle" | "recording" | "checking">("idle");
+  const { translations, waiting } = useTranslations(language);
+  const [state, setState] = useState<"idle" | "checking" | "asking">("idle");
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
   const [heardShare, setHeardShare] = useState<number | null>(null);
-  const recorder = useRef<MediaRecorder | null>(null);
   const player = useRef<HTMLAudioElement>(null);
-  const left = useRef(false);
-
-  // Leaving the verse throws away any recording in progress.
-  useEffect(() => {
-    left.current = false;
-    return () => {
-      left.current = true;
-      recorder.current?.stream.getTracks().forEach((t) => t.stop());
-    };
-  }, []);
+  const { recording, start, stop, left } = useRecorder(check);
 
   function show(next: Result) {
     setResult(next);
@@ -64,12 +60,12 @@ export function Recital(props: {
     save({ progress: { ...getSaved().progress, [verse.id]: after } });
   }
 
-  async function check(audio: Blob) {
+  async function check(audio: File) {
     setState("checking");
     try {
       const form = new FormData();
       form.set("verse", verse.id);
-      form.set("audio", audio, audio.type.includes("mp4") ? "recitation.mp4" : "recitation.webm");
+      form.set("audio", audio);
       const response = await fetch("/api/check", { method: "POST", body: form });
       const body = await response.json();
       if (!response.ok) setError(body.error);
@@ -84,27 +80,7 @@ export function Recital(props: {
   async function record() {
     setError("");
     setResult(null);
-    player.current?.pause();
-    let stream: MediaStream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    } catch {
-      setError("Allow the microphone to recite.");
-      return;
-    }
-    if (left.current) return stream.getTracks().forEach((t) => t.stop());
-    const chunks: Blob[] = [];
-    const current = new MediaRecorder(stream, { audioBitsPerSecond: 64_000 });
-    const timer = setTimeout(() => current.stop(), MAX_MS);
-    current.ondataavailable = (e) => chunks.push(e.data);
-    current.onstop = () => {
-      clearTimeout(timer);
-      stream.getTracks().forEach((t) => t.stop());
-      if (!left.current) check(new Blob(chunks, { type: current.mimeType }));
-    };
-    recorder.current = current;
-    current.start();
-    setState("recording");
+    if (!(await start())) setError("Allow the microphone to recite.");
   }
 
   /** Saaras can mishear, so the learner has the last word. */
@@ -118,7 +94,7 @@ export function Recital(props: {
   }
 
   const write = (text: string) => toScript(text, script, verse.listenIn === "sa-IN");
-  const lang = verse.listenIn.slice(0, 2) + { devanagari: "", roman: "-Latn", tamil: "-Taml" }[script];
+  const lang = `${verse.listenIn.slice(0, 2)}-${scriptCodes[script]}`;
 
   const lines = verse.lines.map(splitWords);
   const count = lines.flat().length;
@@ -130,15 +106,22 @@ export function Recital(props: {
   const following = steps[steps.findIndex((s) => s.id === step) + 1];
   const dandas = script === "devanagari" ? ["।", "॥"] : ["", ""];
 
+  /** Someone who picks Telugu letters most likely wants Telugu meanings too. They can still change either. */
+  function readIn(id: Script) {
+    const own = languageOf[id];
+    save(own ? { script: id, language: own } : { script: id });
+  }
+
   function listen() {
     const audio = player.current!;
     if (!audio.paused) return audio.pause();
+    pauseAudio();
     setError("");
     audio.play().catch(() => setError("The audio could not play. Check your connection and try again."));
   }
 
   const main = "flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-deep px-5 text-lg font-semibold text-white hover:brightness-110 disabled:opacity-60";
-  const other = "relative flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-deep bg-white px-5 text-lg font-medium text-deep hover:bg-deep/8";
+  const other = "relative flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-deep bg-white px-5 text-lg font-medium text-deep hover:bg-deep/8 disabled:opacity-60";
   const forward =
     result && missed.length === 0
       ? following
@@ -199,10 +182,10 @@ export function Recital(props: {
               <div className="rounded-3xl bg-white p-5 text-left">
                 <p className="font-medium">{namesMissed.length === 1 ? "Name missed" : "Names missed"}</p>
                 <ul className="mt-1 space-y-2">
-                  {namesMissed.map((n) => (
+                  {namesMissed.map((n) => ({ ...n, meaning: nameMeaning(verse, n.word, language, translations) })).map((n) => (
                     <li key={n.word}>
                       <span lang={lang} className="block font-verse text-xl text-missed">{write(n.word)}</span>
-                      <span lang={language} className="text-ink/80">{n[language]}</span>
+                      {!waiting && <span lang={n.meaning.lang === "od" ? "or" : n.meaning.lang} className="text-ink/80">{n.meaning.text}</span>}
                     </li>
                   ))}
                 </ul>
@@ -219,13 +202,24 @@ export function Recital(props: {
             {result.extra.length > 0 && <p className="text-base text-ink/80">Extra words: {write(result.extra.join(", "))}</p>}
           </>
         ) : (
-          <p className="text-ink/80">{state === "recording" ? "Listening. Tap Stop when you finish." : hints[step]}</p>
+          <p className="text-ink/80">{recording ? "Listening. Tap Stop when you finish." : hints[step]}</p>
         )}
       </div>
 
       <div className="space-y-4 pb-6">
-        <Choice label="Read in" options={scripts} value={script} onChange={(id) => save({ script: id })} />
+        <div className="flex gap-2.5">
+          <Select label="Letters" options={scripts} value={script} onChange={readIn} />
+          <Select label="Meanings" options={languages} value={language} onChange={(id) => save({ language: id })} />
+        </div>
         {(verse.meaning || verse.names) && <Meaning verse={verse} write={write} />}
+        {(verse.meaning || verse.names) && (
+          <Ask
+            verse={verse}
+            language={language}
+            disabled={recording || state === "checking"}
+            onBusy={(busy) => setState(busy ? "asking" : "idle")}
+          />
+        )}
         {props.children}
       </div>
 
@@ -238,8 +232,8 @@ export function Recital(props: {
           onTimeUpdate={(e) => !e.currentTarget.paused && setHeardShare(e.currentTarget.currentTime / e.currentTarget.duration || 0)}
           onPause={() => setHeardShare(null)}
         />
-        {state === "recording" ? (
-          <button className={`${main} relative w-full overflow-hidden`} onClick={() => recorder.current?.stop()}>
+        {recording ? (
+          <button className={`${main} relative w-full overflow-hidden`} onClick={() => stop()}>
             <span aria-hidden className="absolute inset-0 origin-left bg-black/30" style={{ animation: `time-left ${MAX_MS}ms linear both` }} />
             <span aria-hidden className="animate-listening relative size-3 rounded-full bg-white" style={{ animation: "listening 1.2s ease-in-out infinite" }} />
             <span className="relative">Stop and check</span>
@@ -247,9 +241,9 @@ export function Recital(props: {
         ) : (
           <div className="flex gap-2.5">
             {forward ? (
-              <button className={other} onClick={record}>Again</button>
+              <button className={other} disabled={state !== "idle"} onClick={record}>Again</button>
             ) : (
-              <button className={other} disabled={state === "checking"} onClick={listen}>
+              <button className={other} disabled={state !== "idle"} onClick={listen}>
                 {heardShare !== null && (
                   <span aria-hidden className="absolute inset-0 origin-left bg-deep/15 transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${heardShare})` }} />
                 )}
@@ -262,7 +256,7 @@ export function Recital(props: {
             {forward ? (
               <button className={main} onClick={forward.go}>{forward.label}</button>
             ) : (
-              <button className={main} disabled={state === "checking"} onClick={record}>
+              <button className={main} disabled={state !== "idle"} onClick={record}>
                 {state === "checking" ? "Checking…" : result ? "Recite again" : "Recite"}
               </button>
             )}

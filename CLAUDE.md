@@ -17,15 +17,55 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - Do not end Bulbul text with ॥: it adds a "त" sound to the last word.
 - Do not use Sarvam's transliteration API for verses: it changes words. Use `lib/script.ts`.
 - Sarvam 105B may explain only the meaning in `lib/meanings.ts`. Read every new explanation before publishing.
+- Do not use Sarvam Translate for these texts: it made Hanuman and Vishnu "she". Use `npm run translate` (105B).
+- Answers to questions may use only the checked meaning, and Prism must support them (`lib/ask.ts`).
 - The app checks words, not pronunciation. Do not claim more than that.
 
 ## Commands
 
 - `npm run dev` · `npm test` · `npm run lint` · `npm run build`
 - `npm run audio` after adding a verse; it listens back and refuses a misread verse
-- `npm run explain` after adding a verse
+- `npm run explain` and `npm run translate` after adding a verse
 
 ## Session Log
+
+### Session 10 (26 Dec 2026): ten languages, and questions by voice
+
+**Scope:** reach more people, and use Sarvam live in the app. The leaderboard rules changed: products now have no maximum,
+and count only when a feature really uses them.
+
+**Changes**
+- Seven more scripts by fixed rules (`lib/indic.ts`): Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Odia, Telugu. Ten in all.
+- The 44 meanings and 94 names in nine more languages (`public/meanings`), made and reviewed by 105B, labelled as not checked by a person.
+- Letters and meanings are picked from two lists, because pills no longer fit. Picking Telugu letters also picks Telugu meanings.
+- Ask about this verse (`app/ask.tsx`, `/api/ask`): Dictate hears, 105B answers, Prism checks, 105B translates, Bulbul speaks.
+  Limits: 10 questions per person in 10 minutes, 200 a day per server.
+- Recording code is shared by reciting and asking (`app/use-recorder.ts`).
+
+**Verified**
+- 19 spoken questions in 11 languages, made with Bulbul: all 10 the meaning covers were answered, and all 9 others were declined.
+  One Malayalam answer gave a wrong reason ("because it is far"). Answers took 1 to 3 seconds.
+- In a phone-sized browser: a question, silence, a blocked microphone, a lost connection, and a recitation after the recorder change.
+- All verses in the seven new scripts at 320 px: nothing runs off the side.
+
+**Open**
+- Nobody who reads these nine languages has checked them. Claude found mistakes the AI review had passed, so more are likely.
+  Meanings that failed are null and shown in English.
+- No real person or real phone has tried the questions yet.
+- The account allows 60 chat requests a minute in all, so many people asking at once would see "Please ask again".
+- `gita-waiting` needs `npm run translate` once its meanings are approved; until then one test fails there.
+
+**Where things stand (26 Dec, afternoon)**
+- Live: 8b43dc7, the Sahasranamam and the new design. The live checker marked a saved recording of shloka 1 fully right.
+- Local branch `ready-to-push`: this session's work on top of that. Not pushed. Pratyush will say when.
+- Local branch `gita-waiting`: the same, plus the 11 Gita shlokas, waiting for their meanings to be approved.
+
+**Next**
+1. Pratyush tries a few questions on the local app, then says push. Then check the live site with a real question.
+2. New leaderboard update after that push: Saaras, Bulbul, Sarvam 105B, Dictate, Prism. Only Saaras has been counted so far.
+   Our guess: the live app called only Saaras, and the others ran in scripts.
+3. A commit pushed on each of 27, 28 and 29 Dec keeps the daily points.
+4. Still to do: demo video, a phone test, 3 to 5 testers, readers for the new languages, and the final submission on 29 Dec.
 
 ### Session 9 (26 Dec 2026): background noise, README screenshots
 

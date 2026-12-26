@@ -2,7 +2,8 @@
 
 @theme inline {
   --font-sans: var(--font-anek), system-ui, sans-serif;
-  --font-verse: var(--font-tiro), var(--font-tiro-tamil), serif;
+  --font-verse: var(--font-tiro), var(--font-tiro-tamil), var(--font-bengali), var(--font-gurmukhi), var(--font-kannada),
+    var(--font-telugu), var(--font-gujarati), var(--font-malayalam), var(--font-odia), serif;
   --color-deep: var(--deep);
   --color-ground: var(--ground);
   --color-ink: var(--ink);

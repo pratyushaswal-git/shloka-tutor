@@ -1,9 +1,24 @@
-export type Script = "devanagari" | "roman" | "tamil";
+import { toIndic, type Indic } from "./indic.ts";
+
+export type Script = "devanagari" | "roman" | "tamil" | Indic;
+
+/** The code for each script, so browsers and screen readers know what they are showing. */
+export const scriptCodes: Record<Script, string> = {
+  devanagari: "Deva", roman: "Latn", bengali: "Beng", gujarati: "Gujr", gurmukhi: "Guru",
+  kannada: "Knda", malayalam: "Mlym", odia: "Orya", tamil: "Taml", telugu: "Telu",
+};
 
 export const scripts: { id: Script; label: string }[] = [
   { id: "devanagari", label: "देवनागरी" },
   { id: "roman", label: "Roman" },
+  { id: "bengali", label: "বাংলা" },
+  { id: "gujarati", label: "ગુજરાતી" },
+  { id: "gurmukhi", label: "ਗੁਰਮੁਖੀ" },
+  { id: "kannada", label: "ಕನ್ನಡ" },
+  { id: "malayalam", label: "മലയാളം" },
+  { id: "odia", label: "ଓଡ଼ିଆ" },
   { id: "tamil", label: "தமிழ்" },
+  { id: "telugu", label: "తెలుగు" },
 ];
 
 // Letter rules, not a model: transliteration by API changed words (उजागर became "Ubah").
@@ -83,6 +98,6 @@ export function toScript(text: string, script: Script, sanskrit: boolean): strin
   if (script === "devanagari") return text;
   return text
     .split(/([^\u0900-\u0963\u0970-\u097F]+)/)
-    .map((part) => (/[\u0900-\u097F]/.test(part) ? convertWord(part, script, sanskrit) : part))
+    .map((part) => (/[\u0900-\u097F]/.test(part) ? (script === "roman" || script === "tamil" ? convertWord(part, script, sanskrit) : toIndic(part, script)) : part))
     .join("");
 }
