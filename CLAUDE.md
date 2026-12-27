@@ -137,7 +137,8 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 **Releases:** develop on `reading`. Pratyush asked for the pushes to be scheduled, one step at a time, with 29 Dec for final touches only.
 - `release/1-languages` went live on 26 Dec, 9:30 PM, because Pratyush asked for it early. A saved recitation (9 of 9) and a spoken question worked on the live site.
 - `release/1b-questions` went live the same night: in Hindi, about 1 in 4 tries at "How far is the sun?" got no answer. Afterwards the live site answered 6 of 6.
-- `release/2-reading` and `release/3-aditya` go live on 27 Dec (evening) and 28 Dec (morning): see PLAN.md.
+- `release/2-reading` went live on 27 Dec, 8 AM, because Pratyush asked for it early. A saved recitation (6 of 6) and a spoken question worked live.
+- `release/3-aditya` goes live on 28 Dec (morning): see PLAN.md.
 - Scheduled runs merge each one into `main` from the `hackathon` folder and note it in `CHANGELOG.md`. Merge `main` back into `reading` after that.
 - `gita-waiting` stays back until its meanings are approved.
 
