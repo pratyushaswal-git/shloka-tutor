@@ -1,10 +1,11 @@
 // Reads each verse aloud with Bulbul and saves it, so listening is instant and free per play.
-// Run `npm run audio` after adding a verse, or `npm run audio -- --force` to redo them all.
+// Run `npm run audio` and then `npm run timings` after adding a verse, or `npm run audio -- --force` to redo them all.
 import { existsSync, writeFileSync } from "node:fs";
 import { compare } from "../lib/compare.ts";
 import { sarvam } from "../lib/sarvam.ts";
 import { inParallel } from "./in-parallel.ts";
-import { verses, type Verse } from "../lib/verses.ts";
+import { everything } from "../lib/readings.ts";
+import type { Verse } from "../lib/verses.ts";
 
 const TRIES = 6;
 const force = process.argv.includes("--force");
@@ -15,6 +16,10 @@ const spoken: Record<string, string> = {
   "vishnu-sahasranamam-60": "भगवान् भगहाआनन्दी वनमाली हलायुधः। आदित्यो ज्योतिरादित्यः सहिष्णुर्गतिसत्तमः",
   "vishnu-sahasranamam-64": "अनिवर्ती निवृत्तात्मा संक्षेप्ता क्षेमकृच्छिवः। श्रीवत्सवक्षाः श्रीवासः श्रीपतिः श्रीमतां वरः",
   "vishnu-sahasranamam-98": "अक्रूरः पेशलो दक्षो दक्षिणः क्षमिणां वरः। विद्वत्तमो वीतभयः पुण्यश्रवणकीर्तनः",
+  "aditya-hridayam-13": "व्योमनाथस्तमोभेदी ऋग् यजुस् साम पारगः। घनवृष्टिरपां मित्रो विन्ध्यवीथी प्लवंगमः",
+  "aditya-hridayam-28": "एतच्छ्रुत्वा महातेजा नष्टशोकोऽभवत् तदा। धारयामास, सुप्रीतो राघवः प्रयतात्मवान्",
+  "vishnu-opening-1": "शुक्लाम्बरधरं विष्णुं शशि वर्णं चतुर्भुजम्। प्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये",
+  "vishnu-dhyanam-1": "क्षीरोदन्वत् प्रदेशे शुचिमणि विलसत् सैकते मौक्तिकानां। माला क्लिप्तासनस्थः स्फटिकमणिनिभैर्मौक्तिकैर्मण्डिताङ्गः। शुभ्रैरभ्रैरदभ्रैरुपरिविरचितैर्मुक्तपीयूषवर्षैः। आनन्दी नः पुनीयादरिनलिनगदाशङ्खपाणिर्मुकुन्दः",
   "hanuman-chalisa-12": "रघुपति कीन् ही बहु त बड़ाई। तुम मम प्रिय भरतहि सम भाई",
 };
 
@@ -58,4 +63,4 @@ async function record(verse: Verse) {
   throw new Error(`No good take of ${verse.id} in ${TRIES} tries`);
 }
 
-await inParallel(verses, 4, record);
+await inParallel(everything, 4, record);

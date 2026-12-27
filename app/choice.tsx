@@ -6,7 +6,7 @@ const tones = {
   /** On the coloured panel. */
   panel: { row: "bg-black/20", chosen: "has-checked:bg-white has-checked:text-deep" },
   /** On the page. */
-  page: { row: "bg-deep/8", chosen: "has-checked:bg-deep has-checked:text-white" },
+  page: { row: "bg-deep/8", chosen: "has-checked:bg-deep has-checked:text-ground" },
 };
 
 /** A row of options where exactly one is chosen. */

@@ -6,7 +6,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { findLanguage, isChecked, languages, type Translated, type Translations } from "../lib/languages.ts";
 import { sarvam } from "../lib/sarvam.ts";
-import { verses, type Verse } from "../lib/verses.ts";
+import { everything as verses } from "../lib/readings.ts";
+import type { Verse } from "../lib/verses.ts";
 import { inParallel } from "./in-parallel.ts";
 
 const TRIES = 3;

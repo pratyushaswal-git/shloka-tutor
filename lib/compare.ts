@@ -14,6 +14,7 @@ export type Comparison = { lines: WordResult[][]; extra: string[] };
 export function soundKey(word: string): string {
   return word
     .normalize("NFC")
+    .replace(/ॐ/g, "ओम")
     .replace(/[^\u0900-\u097F]/g, "")
     .replace(/़/g, "")
     // योगविदाम् is योगविदां.
@@ -23,6 +24,7 @@ export function soundKey(word: string): string {
     // ऋ is said as रि or रु.
     .replace(/ऋ/g, "रि")
     .replace(/ृ|्रु/g, "्रि")
+    .replace(/ॢ/g, "्लि")
     .replace(/ज्ञ/g, "ग्य")
     .replace(/क्ष/g, "छ")
     .replace(/द्ध/g, "ध")
@@ -52,6 +54,8 @@ const spellings: Record<string, string[]> = {
   करई: ["करै"],
   करहु: ["करो"],
   कीजै: ["कीजय"],
+  क्रतवश्चैव: ["कृतवश्चैव"],
+  क्रतूनां: ["कृतूनां"],
   तुम्हरे: ["तुम्हारे", "तुमरे"],
   तुम्हरो: ["तुम्हारो", "तुमरो"],
   दिगपाल: ["दिक्पाल"],
@@ -129,12 +133,8 @@ export const splitWords = (text: string) =>
 
 type Step = { cost: number; used: number; took: number; same: boolean };
 
-/** Line up what was heard with the verse, and mark each word of the verse. */
-export function compare(lines: string[], transcript: string): Comparison {
-  const byLine = lines.map(splitWords);
-  const want = byLine.flat();
-  const heard = splitWords(transcript);
-
+/** The cheapest way to line up two lists of words: each step uses some of `want` and takes some of `heard`. */
+export function align(want: string[], heard: string[]): Step[] {
   // best[i][j] is the cheapest way to line up want[i..] with heard[j..].
   const best: Step[][] = Array.from({ length: want.length + 1 }, () => []);
   for (let i = want.length; i >= 0; i--) {
@@ -170,12 +170,28 @@ export function compare(lines: string[], transcript: string): Comparison {
     }
   }
 
+  const path: Step[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < want.length || j < heard.length) {
+    path.push(best[i][j]);
+    const { used, took } = best[i][j];
+    i += used;
+    j += took;
+  }
+  return path;
+}
+
+/** Line up what was heard with the verse, and mark each word of the verse. */
+export function compare(lines: string[], transcript: string): Comparison {
+  const byLine = lines.map(splitWords);
+  const want = byLine.flat();
+  const heard = splitWords(transcript);
   const results: WordResult[] = [];
   const extra: string[] = [];
   let i = 0;
   let j = 0;
-  while (i < want.length || j < heard.length) {
-    const { used, took, same } = best[i][j];
+  for (const { used, took, same } of align(want, heard)) {
     if (used === 0) extra.push(heard[j]);
     else if (same) for (const word of want.slice(i, i + used)) results.push({ word, status: "ok" });
     else if (took === 0) results.push({ word: want[i], status: "missed" });

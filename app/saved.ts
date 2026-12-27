@@ -4,13 +4,26 @@ import { useSyncExternalStore } from "react";
 import type { Progress } from "@/lib/progress";
 import { findLanguage, type LanguageId } from "@/lib/languages";
 import { scripts, type Script } from "@/lib/script";
-import { findVerse } from "@/lib/verses";
+import { findVerse, type Book } from "@/lib/verses";
 
 /** Everything we remember, kept only on this device. */
-export type Saved = { verseId: string; script: Script; language: LanguageId; progress: Progress };
+export type Saved = {
+  verseId: string;
+  script: Script;
+  language: LanguageId;
+  progress: Progress;
+  /** Reading mode: text size as a position in `textSizes`, the dark page, and each text's place and days read. */
+  textSize: number;
+  dark: boolean;
+  reading: Partial<Record<Book["id"], { place?: { verseId: string; day: string }; days: string[] }>>;
+};
+
+export const textSizes = [1.25, 1.5, 1.75, 2.125, 2.5];
 
 const KEY = "shloka-tutor";
-const initial: Saved = { verseId: "hanuman-chalisa-1", script: "devanagari", language: "hi", progress: {} };
+const initial: Saved = {
+  verseId: "hanuman-chalisa-1", script: "devanagari", language: "hi", progress: {}, textSize: 1, dark: false, reading: {},
+};
 
 let current: Saved | null = null;
 const listeners = new Set<() => void>();
@@ -21,6 +34,7 @@ function read(): Saved {
     current = { ...initial, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") } as Saved;
     if (!findVerse(current.verseId)) current.verseId = initial.verseId;
     if (!findLanguage(current.language)) current.language = initial.language;
+    if (!textSizes[current.textSize]) current.textSize = initial.textSize;
     if (!scripts.some((s) => s.id === current!.script)) current.script = initial.script;
   } catch {
     current = initial;
@@ -39,6 +53,30 @@ export function save(change: Partial<Saved>) {
 }
 
 export const getSaved = read;
+
+/** The date where the reader is, such as 2026-12-27. */
+export const today = () => new Date().toLocaleDateString("en-CA");
+
+/** Today's date, or "" on the server, which cannot know where the reader is. Checked again when the page is reopened. */
+export const useToday = () =>
+  useSyncExternalStore(
+    (changed) => {
+      document.addEventListener("visibilitychange", changed);
+      return () => document.removeEventListener("visibilitychange", changed);
+    },
+    today,
+    () => "",
+  );
+
+const languageOf: Partial<Record<Script, LanguageId>> = {
+  bengali: "bn", gujarati: "gu", gurmukhi: "pa", kannada: "kn", malayalam: "ml", odia: "od", tamil: "ta", telugu: "te",
+};
+
+/** Someone who picks Telugu letters most likely wants Telugu meanings too. They can still change either. */
+export function readIn(script: Script) {
+  const own = languageOf[script];
+  save(own ? { script, language: own } : { script });
+}
 
 export const useSaved = () =>
   useSyncExternalStore(

@@ -7,6 +7,7 @@
   --color-deep: var(--deep);
   --color-ground: var(--ground);
   --color-ink: var(--ink);
+  --color-card: var(--card, #fff);
   --color-haldi: #f7b917;
   --color-correct: #17633f;
   --color-changed: #8a4b00;
@@ -24,10 +25,41 @@
   --ground: #f1f4fc;
   --ink: #11183a;
 }
+[data-book="aditya"] {
+  --deep: #a05000; /* the sun just above the horizon */
+  --ground: #fff7e8;
+  --ink: #2e1b05;
+}
 [data-book="gita"] {
   --deep: #0a4f4b; /* Krishna's peacock feather */
   --ground: #edf6f4;
   --ink: #0b2b29;
+}
+
+/* Reading before sunrise or by lamplight: the same colours, turned down. */
+[data-dark] {
+  color-scheme: dark;
+}
+[data-dark][data-book="chalisa"] {
+  --deep: #ffa28f;
+  --ground: #1a0e0b;
+  --ink: #f6e4df;
+  --card: #2d1a15;
+}
+[data-dark][data-book="sahasranamam"] {
+  --deep: #a9baff;
+  --ground: #0c1020;
+  --ink: #e4e9fb;
+  --card: #1a2140;
+}
+[data-dark][data-book="aditya"] {
+  --deep: #ffc061;
+  --ground: #181005;
+  --ink: #f7ead4;
+  --card: #2b1f0d;
+}
+body:has([data-dark]) {
+  background: #120d0b;
 }
 
 @layer base {

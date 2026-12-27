@@ -29,6 +29,9 @@ const odia = Noto_Serif_Oriya({ variable: "--font-odia", subsets: ["oriya"], pre
 const fonts = [anek, tiro, tiroTamil, bengali, gurmukhi, kannada, telugu, gujarati, malayalam, odia];
 
 export const metadata: Metadata = {
+  // Link previews need full addresses.
+  metadataBase: new URL("https://shloka-tutor.vercel.app"),
+  openGraph: { siteName: "Shloka Tutor", type: "website" },
   title: "Shloka Tutor",
   description: "Learn shlokas by heart: listen, recite from memory, and see which words you missed.",
 };

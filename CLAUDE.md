@@ -25,9 +25,38 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 - `npm run dev` · `npm test` · `npm run lint` · `npm run build`
 - `npm run audio` after adding a verse; it listens back and refuses a misread verse
-- `npm run explain` and `npm run translate` after adding a verse
+- `npm run timings`, `npm run explain` and `npm run translate` after adding a verse
 
 ## Session Log
+
+### Session 11 (26 Dec 2026): reading mode, and the Aditya Hridayam
+
+**Scope:** Pratyush wants to use the app for their own daily paath: read a whole text, and tap a hard word for help.
+
+**Changes**
+- Reading mode at `/read/chalisa`, `/read/sahasranamam` and `/read/aditya` (`app/reader.tsx`). The page is only the text.
+- Tapping a word says it and opens a small sheet: Slow, the word's meaning, the verse's meaning, the whole verse, and a link to learn it.
+- Prayers chosen by Pratyush (`lib/readings.ts`): Shri Ram Stuti before the Chalisa; a short opening, dhyanam and closing for the
+  Sahasranamam; the Gayatri mantra before the Aditya Hridayam.
+- Aditya Hridayam: 31 shlokas of Valmiki Ramayana, Yuddha Kanda 105, in both modes.
+- Word sounds are cut from the saved recordings with Saaras word times (`scripts/make-timings.ts`, `lib/timings.json`).
+- "Aa" has text size, letters, meanings and a dark page. The place is kept for the same day, and days read are counted on the device.
+- The texts are picked from a list, because four names no longer fit in a row.
+
+**Verified**
+- All 207 recordings have a time for every word. Saaras heard every word in the 55 new recordings.
+- Leaving out any word of the Aditya Hridayam is noticed. Saaras writes क्रतवः as कृतवः, so that spelling is accepted.
+- Browser at 320 px (largest text, ten scripts), 375 px and laptop width, light and dark: no text runs off the side. Tapping, Slow, closing by
+  scrolling, going to Learn and back to the same verse, and continuing the same day all work.
+- The message for sound that cannot play, simulated. Contrast: at least 5 to 1 for all text.
+
+**Open**
+- Pratyush to approve `TEXTS_TO_CHECK.md` (kept out of git): the new meanings are Claude's drafts. Do not publish before that.
+- Nobody has listened to the cut words or the new recordings yet. Saaras recognised 47 of 61 cut words heard alone.
+- Keeping the screen on, and sound with the phone on silent, can only be checked on a real phone.
+- The Sahasranamam prayers, and its shlokas 11 to 108, have no meanings, so none are shown.
+
+**Branches:** `reading` is on top of `ready-to-push`: first reading mode, then the Aditya Hridayam as its own commit. Not pushed.
 
 ### Session 10 (26 Dec 2026): ten languages, and questions by voice
 

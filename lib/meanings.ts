@@ -1,5 +1,5 @@
 // Written in our own words. A person must check each one before it is published.
-type Meaning = { hi: string; en: string; words: [word: string, hi: string, en: string][] };
+export type Meaning = { hi: string; en: string; words: [word: string, hi: string, en: string][] };
 
 export const meanings: Record<string, Meaning> = {
   "hanuman-chalisa-doha-1": {

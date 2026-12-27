@@ -2,6 +2,7 @@ import chalisa from "./chalisa.json" with { type: "json" };
 import gita from "./gita.json" with { type: "json" };
 import { meanings } from "./meanings.ts";
 import { names, type Name } from "./names.ts";
+import { prayerMeanings } from "./prayer-meanings.ts";
 import sahasranamam from "./sahasranamam.json" with { type: "json" };
 
 export type Language = "hi" | "en";
@@ -12,6 +13,8 @@ export type Verse = {
   /** Language Saaras listens in. Bulbul has no Sanskrit, so it always reads in Hindi. */
   listenIn: "hi-IN" | "sa-IN";
   lines: string[];
+  /** Who says it, where the text tells us: ईश्वर उवाच. */
+  speaker?: string;
   /** Written by us and checked by a person. Sarvam 105B may only explain what is here. */
   meaning?: Record<Language, string>;
   words: ({ word: string } & Record<Language, string>)[];
@@ -21,21 +24,21 @@ export type Verse = {
 
 export type Book = {
   /** Also picks the colours, in globals.css. */
-  id: "chalisa" | "sahasranamam" | "gita";
+  id: "chalisa" | "sahasranamam" | "aditya" | "gita";
   title: string;
   /** The title in its own script, and one line on what the text is. */
   original: string;
   about: string;
-  /** Short enough for three to fit side by side on a phone. */
-  short: string;
   /** What one part is called when counting progress. */
   unit: string;
   source?: { name: string; url: string; licence: string };
   verses: Verse[];
 };
 
-function withMeaning(verse: Omit<Verse, "meaning" | "words">): Verse {
-  const { hi, en, words } = meanings[verse.id];
+const allMeanings = { ...meanings, ...prayerMeanings };
+
+export function withMeaning(verse: Omit<Verse, "meaning" | "words">): Verse {
+  const { hi, en, words } = allMeanings[verse.id];
   return { ...verse, meaning: { hi, en }, words: words.map(([word, hi, en]) => ({ word, hi, en })) };
 }
 
@@ -45,7 +48,6 @@ export const books: Book[] = [
     title: "Hanuman Chalisa",
     original: "हनुमान चालीसा",
     about: "Tulsidas’s hymn in praise of Hanuman",
-    short: "Chalisa",
     unit: "verses",
     verses: chalisa.map((v) => withMeaning({ ...v, listenIn: "hi-IN" })),
   },
@@ -54,7 +56,6 @@ export const books: Book[] = [
     title: "Vishnu Sahasranamam",
     original: "विष्णु सहस्रनाम",
     about: "The thousand names of Vishnu, from the Mahabharata",
-    short: "Sahasranamam",
     unit: "shlokas",
     source: {
       name: "Sanskrit Wikisource",
@@ -68,7 +69,6 @@ export const books: Book[] = [
     title: "Bhagavad Gita",
     original: "भगवद्गीता",
     about: "Krishna’s teaching to Arjuna",
-    short: "Gita",
     unit: "shlokas",
     source: {
       name: "Sanskrit Wikisource",

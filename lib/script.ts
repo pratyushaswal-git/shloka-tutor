@@ -36,11 +36,11 @@ const consonants: Record<string, [string, string, string?]> = {
 // [Roman, Tamil letter, Tamil sign, Tamil letter after the sign]
 const vowels: Record<string, [string, string, string, string?]> = {
   अ: ["a", "அ", ""], आ: ["aa", "ஆ", "ா"], इ: ["i", "இ", "ி"], ई: ["ee", "ஈ", "ீ"],
-  उ: ["u", "உ", "ு"], ऊ: ["oo", "ஊ", "ூ"], ऋ: ["ri", "ரு", "்", "ரு"], ए: ["e", "ஏ", "ே"],
+  उ: ["u", "உ", "ு"], ऊ: ["oo", "ஊ", "ூ"], ऋ: ["ri", "ரு", "்", "ரு"], ऌ: ["li", "லு", "்", "லு"], ए: ["e", "ஏ", "ே"],
   ऐ: ["ai", "ஐ", "ை"], ओ: ["o", "ஓ", "ோ"], औ: ["au", "ஔ", "ௌ"],
 };
 const signs: Record<string, string> = {
-  "ा": "आ", "ि": "इ", "ी": "ई", "ु": "उ", "ू": "ऊ", "ृ": "ऋ", "े": "ए", "ै": "ऐ", "ो": "ओ", "ौ": "औ",
+  "ा": "आ", "ि": "इ", "ी": "ई", "ु": "उ", "ू": "ऊ", "ृ": "ऋ", "ॢ": "ऌ", "े": "ए", "ै": "ऐ", "ो": "ओ", "ौ": "औ",
 };
 const VIRAMA = "्";
 
@@ -88,6 +88,7 @@ function convertWord(word: string, script: "roman" | "tamil", sanskrit: boolean)
     else if (c === "ँ") out += roman ? "n" : "ன்";
     else if (c === "ः") out += roman ? "h" : "ஃ";
     else if (c === "ऽ") out += "’";
+    else if (c === "ॐ") out += roman ? "om" : "ஓம்";
     else out += c;
   }
   return out;
