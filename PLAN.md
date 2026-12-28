@@ -72,7 +72,8 @@
 - [x] A whole text on one page, with the prayers before and after it
 - [x] Tap a word to hear it and see its meaning; one tap to learn that verse
 - [x] The Aditya Hridayam, 31 shlokas, in both modes
-- [ ] The new texts, meanings and word sounds checked by a person (`TEXTS_TO_CHECK.md`)
+- [x] The new texts and meanings checked by a person
+- [ ] The word sounds checked by ear
 - [ ] A real daily paath done on a phone
 
 ## Phase 6: Polish (28 Dec)
@@ -89,6 +90,14 @@
 - [x] README with setup steps, screenshots and live link
 - [ ] Demo video
 - [ ] Final submission sent well before midnight IST
+
+## Releases
+Development goes on locally. Each release is tested, pushed, checked on the live site, and noted in `CHANGELOG.md`.
+- [ ] 27 Dec, morning: ten languages, and questions by voice
+- [ ] 27 Dec, evening: reading mode with the Chalisa and the Sahasranamam
+- [ ] 28 Dec, morning: the Aditya Hridayam
+- [ ] 28 Dec, evening: the 11 Gita shlokas, if their meanings are approved, and fixes from real phones
+- [ ] 29 Dec: final touches only (screenshots, demo video link, last check), then the final submission
 
 ## If time runs short
 Cut in this order: names and meanings beyond shloka 5, then shlokas beyond the first 25.
