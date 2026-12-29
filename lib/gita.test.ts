@@ -6,7 +6,7 @@ import { books } from "./verses.ts";
 
 test("every Gita shloka has clean text and a meaning, and every missed word is noticed", () => {
   const { verses } = books.find((b) => b.title === "Bhagavad Gita")!;
-  assert.equal(verses.length, 1);
+  assert.equal(verses.length, 12);
   for (const { id, lines, meaning, words } of verses) {
     assert.ok(lines.length === 2 && lines.every((line) => /^[\u0900-\u0963 ]+$/.test(line)), id);
     assert.ok(meaning?.hi && meaning.en && words.length > 0, id);

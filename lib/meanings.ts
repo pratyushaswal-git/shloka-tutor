@@ -217,6 +217,61 @@ export const meanings: Record<string, Meaning> = {
     en: "Son of the Wind, you remove troubles and are the very form of blessing. King among the gods, live in my heart with Ram, Lakshman and Sita.",
     words: [["पवनतनय", "पवन के पुत्र", "son of the Wind"], ["सङ्कट हरन", "संकट दूर करने वाले", "remover of troubles"], ["मङ्गल मूरति", "मंगल का रूप", "form of blessing"], ["बसहु", "बसिए", "live, dwell"], ["सुर भूप", "देवताओं के राजा", "king among the gods"]],
   },
+  "gita-2-23": {
+    hi: "इस आत्मा को शस्त्र काट नहीं सकते और आग जला नहीं सकती। पानी इसे गीला नहीं कर सकता और हवा सुखा नहीं सकती।",
+    en: "Weapons cannot cut the self, and fire cannot burn it. Water cannot wet it, and wind cannot dry it.",
+    words: [["छिन्दन्ति", "काटते हैं", "they cut"], ["शस्त्राणि", "शस्त्र", "weapons"], ["दहति", "जलाती है", "burns"], ["पावकः", "आग", "fire"], ["आपः", "पानी", "water"], ["क्लेदयन्ति", "गीला करते हैं", "they make wet"], ["शोषयति", "सुखाती है", "dries"], ["मारुतः", "हवा", "wind"]],
+  },
+  "gita-2-48": {
+    hi: "हे धनंजय, योग में स्थित होकर और लगाव छोड़कर अपने कर्म करो। सफलता और असफलता में एक समान रहो। मन की यही समता योग कहलाती है।",
+    en: "Dhananjaya, do your work steady in yoga, letting go of attachment. Stay the same in success and failure. This evenness of mind is called yoga.",
+    words: [["योगस्थः", "योग में स्थित", "steady in yoga"], ["सङ्गम्", "लगाव", "attachment"], ["त्यक्त्वा", "छोड़कर", "having let go"], ["धनंजय", "अर्जुन का एक नाम", "a name of Arjuna"], ["सिद्ध्यसिद्ध्योः", "सफलता और असफलता में", "in success and failure"], ["समत्वम्", "समता", "evenness of mind"]],
+  },
+  "gita-2-62": {
+    hi: "विषयों के बारे में सोचते रहने से मनुष्य का उनसे लगाव हो जाता है। लगाव से इच्छा जन्म लेती है, और इच्छा से क्रोध।",
+    en: "When a person keeps thinking about the objects of the senses, attachment to them grows. From attachment comes desire, and from desire comes anger.",
+    words: [["ध्यायतः", "सोचते रहने वाले का", "of one who keeps thinking"], ["विषयान्", "इंद्रियों के विषय", "objects of the senses"], ["सङ्गः", "लगाव", "attachment"], ["कामः", "इच्छा", "desire"], ["क्रोधः", "गुस्सा", "anger"]],
+  },
+  "gita-2-63": {
+    hi: "क्रोध से मोह पैदा होता है, और मोह से स्मृति भटक जाती है। स्मृति बिगड़ने से बुद्धि नष्ट होती है, और बुद्धि नष्ट होने से मनुष्य का पतन हो जाता है।",
+    en: "Anger leads to confusion, and confusion clouds the memory. When memory fails, judgement is lost, and when judgement is lost, the person is ruined.",
+    words: [["सम्मोहः", "मोह, सही-गलत न समझ पाना", "confusion"], ["स्मृतिविभ्रमः", "स्मृति का भटकना", "clouding of memory"], ["बुद्धिनाशः", "बुद्धि का नष्ट होना", "loss of judgement"], ["प्रणश्यति", "नष्ट हो जाता है", "is ruined"]],
+  },
+  "gita-3-21": {
+    hi: "श्रेष्ठ व्यक्ति जैसा आचरण करता है, दूसरे लोग भी वैसा ही करते हैं। वह जो आदर्श रखता है, संसार उसी के पीछे चलता है।",
+    en: "Whatever a great person does, others do too. The world follows the standard that person sets.",
+    words: [["आचरति", "आचरण करता है", "does, practises"], ["श्रेष्ठः", "श्रेष्ठ व्यक्ति", "a great person"], ["इतरः जनः", "दूसरे लोग", "other people"], ["प्रमाणम्", "आदर्श", "standard"], ["अनुवर्तते", "पीछे चलता है", "follows"]],
+  },
+  "gita-4-7": {
+    hi: "हे भारत, जब-जब धर्म की हानि होती है और अधर्म बढ़ता है, तब-तब मैं स्वयं प्रकट होता हूँ।",
+    en: "Bharata, whenever dharma declines and adharma rises, I bring myself into the world.",
+    words: [["ग्लानिः", "हानि, गिरावट", "decline"], ["भारत", "अर्जुन का एक नाम", "a name of Arjuna"], ["अभ्युत्थानम्", "बढ़ना", "rise"], ["अधर्मस्य", "अधर्म का", "of adharma"], ["सृजामि", "प्रकट करता हूँ", "I bring forth"]],
+  },
+  "gita-4-8": {
+    hi: "सज्जनों की रक्षा करने, दुष्टों का नाश करने और धर्म को फिर से स्थापित करने के लिए मैं हर युग में प्रकट होता हूँ।",
+    en: "To protect the good, to destroy those who do evil, and to set dharma firmly in place, I appear in age after age.",
+    words: [["परित्राणाय", "रक्षा के लिए", "to protect"], ["साधूनाम्", "सज्जनों की", "of the good"], ["दुष्कृताम्", "बुरे कर्म करने वालों का", "of those who do evil"], ["संस्थापनार्थाय", "स्थापित करने के लिए", "to establish"], ["युगे युगे", "हर युग में", "in age after age"]],
+  },
+  "gita-6-5": {
+    hi: "मनुष्य अपने आप को स्वयं ऊपर उठाए और अपने आप को गिरने न दे। वह स्वयं ही अपना मित्र है और स्वयं ही अपना शत्रु।",
+    en: "Raise yourself by your own effort, and do not let yourself sink. You are your own friend, and you are your own enemy.",
+    words: [["उद्धरेत्", "ऊपर उठाए", "should raise"], ["आत्मना", "अपने द्वारा", "by oneself"], ["न अवसादयेत्", "गिरने न दे", "should not let sink"], ["बन्धुः", "मित्र", "friend"], ["रिपुः", "शत्रु", "enemy"]],
+  },
+  "gita-9-22": {
+    hi: "जो लोग किसी और का विचार किए बिना मेरा चिंतन और मेरी उपासना करते हैं, और सदा मुझसे जुड़े रहते हैं, उनकी ज़रूरतें मैं पूरी करता हूँ और उनके पास जो है उसकी रक्षा करता हूँ।",
+    en: "Some people think of me alone, worship me and stay always devoted. I bring them what they need and protect what they have.",
+    words: [["अनन्याः", "किसी और का विचार न करने वाले", "thinking of no other"], ["चिन्तयन्तः", "चिंतन करते हुए", "thinking of"], ["पर्युपासते", "उपासना करते हैं", "they worship"], ["योगक्षेमम्", "जो नहीं है उसे देना और जो है उसकी रक्षा", "giving what is lacking and protecting what one has"], ["वहामि", "मैं उठाता हूँ", "I carry"]],
+  },
+  "gita-9-26": {
+    hi: "जो कोई मुझे भक्ति से पत्ता, फूल, फल या जल चढ़ाता है, उस शुद्ध मन वाले की भक्ति से दी हुई भेंट मैं स्वीकार करता हूँ।",
+    en: "If someone offers me a leaf, a flower, a fruit or water with devotion, I accept that loving gift from a pure heart.",
+    words: [["पत्रम्", "पत्ता", "leaf"], ["पुष्पम्", "फूल", "flower"], ["तोयम्", "जल", "water"], ["प्रयच्छति", "चढ़ाता है", "offers"], ["अश्नामि", "ग्रहण करता हूँ", "I accept, I eat"], ["प्रयतात्मनः", "शुद्ध मन वाले का", "of the pure-hearted"]],
+  },
+  "gita-18-66": {
+    hi: "सब धर्मों को छोड़कर केवल मेरी शरण में आओ। मैं तुम्हें सब पापों से मुक्त कर दूँगा। शोक मत करो।",
+    en: "Let go of all dharmas and take refuge in me alone. I will free you from all sins. Do not grieve.",
+    words: [["परित्यज्य", "छोड़कर", "having let go"], ["शरणम्", "शरण", "refuge"], ["व्रज", "जाओ, आओ", "go, come"], ["पापेभ्यः", "पापों से", "from sins"], ["मोक्षयिष्यामि", "मुक्त करूँगा", "I will free"], ["मा शुचः", "शोक मत करो", "do not grieve"]],
+  },
   "gita-2-47": {
     hi: "तुम्हारा अधिकार केवल कर्म करने में है, उसके फल में कभी नहीं। फल पाने के लिए कर्म मत करो, और कर्म न करने में भी तुम्हारा लगाव न हो।",
     en: "You have a right only to do your duty, never to its results. Do not act for the sake of results, and do not become attached to doing nothing.",

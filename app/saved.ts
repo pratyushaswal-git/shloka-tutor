@@ -15,6 +15,8 @@ export type Saved = {
   /** Reading mode: text size as a position in `textSizes`, the dark page, and each text's place and days read. */
   textSize: number;
   dark: boolean;
+  /** Whether the first-visit slides have been seen. */
+  toured: boolean;
   reading: Partial<Record<Book["id"], { place?: { verseId: string; day: string }; days: string[] }>>;
 };
 
@@ -23,6 +25,8 @@ export const textSizes = [1.25, 1.5, 1.75, 2.125, 2.5];
 const KEY = "shloka-tutor";
 const initial: Saved = {
   verseId: "hanuman-chalisa-1", script: "devanagari", language: "hi", progress: {}, textSize: 1, dark: false, reading: {},
+  // The server cannot know, so it leaves the slides out.
+  toured: true,
 };
 
 let current: Saved | null = null;
@@ -31,7 +35,9 @@ const listeners = new Set<() => void>();
 function read(): Saved {
   if (current) return current;
   try {
-    current = { ...initial, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") } as Saved;
+    const stored = localStorage.getItem(KEY);
+    // Anyone with something saved was here before the slides were made.
+    current = { ...initial, toured: stored !== null, ...JSON.parse(stored ?? "{}") } as Saved;
     if (!findVerse(current.verseId)) current.verseId = initial.verseId;
     if (!findLanguage(current.language)) current.language = initial.language;
     if (!textSizes[current.textSize]) current.textSize = initial.textSize;

@@ -14,6 +14,10 @@
   --color-missed: #b3122a;
 }
 
+/* The coloured panel stays light on a dark page. */
+[data-book] {
+  --card: #fff;
+}
 /* Each text wears the colour of its own tradition. */
 [data-book="chalisa"] {
   --deep: #b8260f; /* sindoor, offered to Hanuman */
@@ -57,6 +61,15 @@
   --ground: #181005;
   --ink: #f7ead4;
   --card: #2b1f0d;
+}
+/* The word being said. Its colour comes at once and fades slowly, so the light seems to pass along the line. */
+[data-word] {
+  transition: background-color 0.5s, box-shadow 0.5s;
+}
+.said {
+  background: color-mix(in srgb, var(--deep) 28%, transparent);
+  box-shadow: 0 0 0 0.15em color-mix(in srgb, var(--deep) 28%, transparent);
+  transition-duration: 0.08s;
 }
 body:has([data-dark]) {
   background: #120d0b;

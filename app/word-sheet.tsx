@@ -45,6 +45,12 @@ function useWordMeaning({ verse, position }: Tapped) {
   };
 }
 
+export const PlayIcon = ({ on }: { on: boolean }) => (
+  <svg aria-hidden viewBox="0 0 16 16" className="-mt-[0.2em] size-3.5 fill-current">
+    <path d={on ? "M3 2h3.5v12H3zM9.5 2H13v12H9.5z" : "M3 1.5v13l11-6.5z"} />
+  </svg>
+);
+
 /** Help with one word. It sits over the bottom of the page, so the text behind it stays where it was. */
 export function WordSheet(props: {
   tapped: Tapped;
@@ -72,17 +78,12 @@ export function WordSheet(props: {
   }, [tapped]);
 
   const button = "flex min-h-12 items-center justify-center gap-2 rounded-full px-4 font-medium";
-  const icon = (on: boolean) => (
-    <svg aria-hidden viewBox="0 0 16 16" className="-mt-[0.2em] size-3.5 fill-current">
-      <path d={on ? "M3 2h3.5v12H3zM9.5 2H13v12H9.5z" : "M3 1.5v13l11-6.5z"} />
-    </svg>
-  );
   const control = (what: "word" | "slow" | "verse", label: string, look: string) => (
     <button
       className={`${button} ${look}`}
       onClick={() => (audio.playing === what ? audio.stop() : audio.play(verse.id, what, props.span))}
     >
-      {icon(audio.playing === what)}{label}
+      <PlayIcon on={audio.playing === what} />{label}
     </button>
   );
 
@@ -92,7 +93,7 @@ export function WordSheet(props: {
       tabIndex={-1}
       role="dialog"
       aria-label={word ? `${write(word)}, ${verse.title}` : verse.title}
-      className="fixed inset-x-0 bottom-0 z-20 mx-auto max-h-[55dvh] max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl bg-card px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink outline-none shadow-[0_-0.5rem_2.5rem_rgb(0_0_0/0.22)]"
+      className="fixed inset-x-0 bottom-0 z-20 lg:left-[26rem] mx-auto max-h-[55dvh] max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl bg-card px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink outline-none shadow-[0_-0.5rem_2.5rem_rgb(0_0_0/0.22)]"
     >
       <div className="flex items-start justify-between gap-3">
         {word ? (

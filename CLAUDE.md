@@ -29,6 +29,81 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 
 ## Session Log
 
+### Session 15 (26 Dec 2026): own dropdowns, and slides for first-time visitors
+
+**Scope:** two requests from Pratyush, on top of the closed feature list.
+
+**Changes**
+- The browser's dropdowns are replaced by our own (`app/select.tsx`), in every place they were used.
+- Six slides on how to use the app open on the first visit (`app/tour.tsx`). Letters and meanings can be chosen on the first one.
+  Anyone with something saved on the device does not get them. The "?" next to the name opens them again.
+- On phones, the reading settings stay open while a text is playing.
+
+**Verified** (production build, simulated sizes: 320, 390 and 1280 px)
+- Slides: next, back, swipe, skip with Escape, not shown again, dark page. They fit 320 x 640 px in four scripts.
+- Dropdowns: tap, tap outside, second tap, arrow keys, typing a name, Escape, and an open list while the page scrolls with the voice.
+- The earlier checks again: a verse learnt in three steps, a missed word, a spoken question, 30 page views.
+
+**Open:** real phones, above all an iPhone. The slides are in English only.
+
+**Release:** `release/4-play`, 28 Dec, 5 PM.
+
+### Session 14 (26 Dec 2026): Gita shlokas finished, laptop layout for reading
+
+**Changes**
+- Pratyush approved the 11 Gita meanings, so there are now 12 Gita shlokas, in Learn only. Word times and nine translations made.
+- Claude read all 99 new translations and had 15 redone. Nine still had small mistakes, which Claude corrected by hand (Bengali, Gujarati,
+  Marathi, Tamil). No person who reads these languages has checked them.
+- Reading mode on laptops has a left panel like Learn (`app/reader-panel.tsx`): text, Play, text size, letters, meanings, light or dark page.
+  The right side is only the text. Asked for by Pratyush. Phones keep the bar at the top.
+- Changing the text size or letters keeps the reader's place.
+- Fixed: on Android, "Aa" closed as soon as it was opened partway down a text. It now opens over the text. Also added to `release/2-reading`.
+
+**Verified** (production build, simulated phone and laptop sizes)
+- Saved recordings of all 12 Gita shlokas: every word right. Questions about two were answered, and an unrelated one was declined.
+- The panel at 1024, 1280 and 1440 px, light and dark, while playing, and with a word tapped. Place kept on phone and laptop.
+
+**Open:** nobody has recited the new shlokas or listened to their recordings yet. `gita-waiting` is no longer needed.
+
+**Release:** `release/4-play`, 28 Dec, 5 PM. Name the Gita shlokas and the laptop layout in the changelog too.
+
+### Session 13 (26 Dec 2026): the app is complete on this computer
+
+**Scope:** finish the last development work, then only fixes.
+
+**Changes**
+- App icon (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`) and a picture for shared links (`app/opengraph-image.png`).
+- No web app manifest on purpose: a reading page saved to the home screen would open the start page instead.
+- README pictures retaken, with one of a voice question. The progress in them is sample data.
+
+**Verified:** the production build, driven like a user with saved recordings as the microphone
+- Chaupai 1 through all three steps: learnt, and still learnt after a reload. A skipped word was caught, on phone and laptop sizes.
+- A spoken question was answered. Play lit up words in all three texts, and tapping a word opened its help.
+- 30 pages at 320, 375 and 1280 px, in seven scripts: nothing runs off the side, and no errors in the console.
+
+**Open:** real phones, real voices for questions, people who read the nine languages, the demo video and the submission.
+
+### Session 12 (26 Dec 2026): play a whole paath
+
+**Scope:** Pratyush chose this as the last feature before the submission.
+
+**Changes**
+- Play in reading mode recites from the first verse on the screen to the end (`app/use-paath.ts`), and each word lights up (`lib/playback.ts`).
+- The page scrolls with the voice. If the reader scrolls away it stays where they put it, until the spoken word is back in view.
+- Tapping a word pauses the recitation and gives the usual help. Continue goes on from the same word.
+- The next recording is fetched early. There is a 0.7 second breath between verses, because the recordings end with the last word.
+
+**Verified**
+- A test plays every recording's times: every word lights up, in order.
+- In a browser: pause and continue (also between two verses), tapping a word, scrolling away and back, pausing from outside the page,
+  a sound that cannot play, and the Aditya Hridayam to its end (fast-forwarded). Looked at 320 px dark, 375 px and laptop width.
+
+**Open**
+- Pratyush listened on 26 Dec: the light matches the voice. They closed the feature list: only fixes from here.
+- Real phones: playing on by itself, headphones, and a locked screen. On a locked screen it skips the breath, so the phone does not stop it.
+
+**Release:** `release/4-play`, scheduled for 28 Dec, 5 PM.
+
 ### Session 11 (26 Dec 2026): reading mode, and the Aditya Hridayam
 
 **Scope:** Pratyush wants to use the app for their own daily paath: read a whole text, and tap a hard word for help.
@@ -57,11 +132,13 @@ Entry for the Sarvam Year-End Hackathon ("Learn a New Skill" track). Submissions
 - Nobody has listened to the cut words or the new recordings yet. Saaras recognised 47 of 61 cut words heard alone.
 - Keeping the screen on, and sound with the phone on silent, can only be checked on a real phone.
 - The new meanings in nine languages are by 105B and not checked by a person. Six that failed its review are shown in English.
-- The older README screenshots still show the row of text buttons that the list replaced.
 - The Sahasranamam prayers, and its shlokas 11 to 108, have no meanings, so none are shown.
 
 **Releases:** develop on `reading`. Pratyush asked for the pushes to be scheduled, one step at a time, with 29 Dec for final touches only.
-- `release/1-languages`, `release/2-reading` and `release/3-aditya` go live on 27 Dec (morning, evening) and 28 Dec (morning): see PLAN.md.
+- `release/1-languages` went live on 26 Dec, 9:30 PM, because Pratyush asked for it early. A saved recitation (9 of 9) and a spoken question worked on the live site.
+- `release/1b-questions` went live the same night: in Hindi, about 1 in 4 tries at "How far is the sun?" got no answer. Afterwards the live site answered 6 of 6.
+- `release/2-reading` went live on 27 Dec, 8 AM, because Pratyush asked for it early. A saved recitation (6 of 6) and a spoken question worked live.
+- `release/3-aditya` goes live on 28 Dec (morning): see PLAN.md.
 - Scheduled runs merge each one into `main` from the `hackathon` folder and note it in `CHANGELOG.md`. Merge `main` back into `reading` after that.
 - `gita-waiting` stays back until its meanings are approved.
 
