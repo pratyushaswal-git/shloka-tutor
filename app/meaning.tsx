@@ -29,7 +29,7 @@ export function Meaning(props: {
 
   return (
     <details className="group rounded-3xl bg-white">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-lg font-medium [&::-webkit-details-marker]:hidden">{names ? `The ${names.length} names in this shloka` : "What does it mean?"}<span aria-hidden className="text-2xl text-deep transition-transform group-open:rotate-45">+</span></summary>
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between rounded-3xl px-5 text-lg font-medium transition-colors hover:bg-deep/5 [&::-webkit-details-marker]:hidden">{names ? `The ${names.length} names in this shloka` : "What does it mean?"}<span aria-hidden className="text-2xl text-deep transition-transform duration-200 group-open:rotate-45">+</span></summary>
       <div className="space-y-5 px-5 pb-6">
         {waiting ? <p className="text-ink/80">Loading {findLanguage(language)!.english}…</p> : <>
         {meaning && <p lang={htmlLang(meaning.lang)} className="text-xl leading-relaxed">{meaning.text}</p>}

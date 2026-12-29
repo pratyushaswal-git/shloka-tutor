@@ -40,7 +40,7 @@ export function VersePicker(props: {
         <button className={move} aria-label="Next" disabled={index === book.verses.length - 1} onClick={() => onPick(book.verses[index + 1].id)}>→</button>
       </div>
       <button
-        className="flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-medium text-deep hover:bg-white/90"
+        className="flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-medium text-deep transition hover:bg-white/90 active:scale-[0.98]"
         aria-haspopup="dialog"
         onClick={show}
       >
@@ -60,7 +60,7 @@ export function VersePicker(props: {
         <div className="sticky top-0 z-10 bg-ground px-4 pt-3 pb-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">{book.title}</h2>
-            <button className="min-h-11 px-3 font-medium text-deep" onClick={() => dialog.current?.close()}>Close</button>
+            <button className="min-h-11 rounded-full px-3 font-medium text-deep hover:bg-deep/8" onClick={() => dialog.current?.close()}>Close</button>
           </div>
           <ul className="mt-1 flex gap-4 text-sm">
             <li className="flex items-center gap-1.5"><span className={`size-4 rounded-full ${looks.learnt}`} />Learnt</li>
@@ -68,7 +68,7 @@ export function VersePicker(props: {
             <li className="flex items-center gap-1.5"><span className={`size-4 rounded-full ${looks.practise}`} />Words to practise</li>
           </ul>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-2.5 px-4 pt-1.5 pb-6">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-2.5 px-4 pt-1.5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           {book.verses.map((v) => {
             const verseProgress = progressOf(progress, v.id);
             const state = stateOf(verseProgress);

@@ -47,10 +47,10 @@ export function ReaderPanel(props: {
         </div>
 
         <div className="flex items-center gap-2">
-          <button className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 text-lg font-semibold text-deep" onClick={props.onPlay}>
+          <button className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 text-lg font-semibold text-deep transition hover:brightness-95 active:scale-[0.98]" onClick={props.onPlay}>
             <PlayIcon on={playing} />{playing ? "Pause" : spoken ? "Continue" : "Play from here"}
           </button>
-          {spoken && <button aria-label="Stop playing" className="grid size-14 shrink-0 place-items-center rounded-full bg-black/20 pt-0! text-3xl leading-none" onClick={props.onStop}>×</button>}
+          {spoken && <button aria-label="Stop playing" className="grid size-14 shrink-0 place-items-center rounded-full bg-black/20 pt-0! text-3xl leading-none transition hover:bg-black/30" onClick={props.onStop}>×</button>}
         </div>
         <p className="mt-2 min-h-6 text-center text-white/85">{spoken?.title}</p>
         {props.failed && <p role="alert" className="mb-2 rounded-2xl bg-white p-3 font-medium text-missed">The sound could not play. Check your connection, then tap Continue.</p>}

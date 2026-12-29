@@ -13,6 +13,7 @@ import { getSaved, readIn, save, useSaved } from "./saved";
 import { Select } from "./select";
 import { nameMeaning, useTranslations } from "./translations";
 import { MAX_MS, pauseAudio, useRecorder } from "./use-recorder";
+import { PlayIcon } from "./word-sheet";
 
 type Result = Comparison & { transcript: string; before: VerseProgress };
 
@@ -112,8 +113,8 @@ export function Recital(props: {
     audio.play().catch(() => setError("The audio could not play. Check your connection and try again."));
   }
 
-  const main = "flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-deep px-5 text-lg font-semibold text-white hover:brightness-110 disabled:opacity-60";
-  const other = "relative flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-deep bg-white px-5 text-lg font-medium text-deep hover:bg-deep/8 disabled:opacity-60";
+  const main = "flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-deep px-5 text-lg font-semibold text-white transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60";
+  const other = "relative flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-deep bg-white px-5 text-lg font-medium text-deep transition hover:bg-deep/8 active:scale-[0.98] disabled:opacity-60";
   const forward =
     result && missed.length === 0
       ? following
@@ -215,7 +216,7 @@ export function Recital(props: {
         {props.children}
       </div>
 
-      <div className="sticky bottom-0 -mx-4 mt-auto border-t border-deep/20 bg-ground px-4 py-3 lg:mx-0 lg:px-0 lg:pb-6">
+      <div className="sticky bottom-0 -mx-4 mt-auto border-t border-deep/20 bg-ground px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:mx-0 lg:px-0 lg:pb-6">
         <audio
           ref={player}
           preload="none"
@@ -239,17 +240,19 @@ export function Recital(props: {
                 {heardShare !== null && (
                   <span aria-hidden className="absolute inset-0 origin-left bg-deep/15 transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${heardShare})` }} />
                 )}
-                <svg aria-hidden viewBox="0 0 16 16" className="relative size-4 fill-current">
-                  <path d={heardShare === null ? "M3 1.5v13l11-6.5z" : "M3 2h3.5v12H3zM9.5 2H13v12H9.5z"} />
-                </svg>
-                <span className="relative">{heardShare === null ? "Listen" : "Pause"}</span>
+                <span className="relative flex items-center gap-2">
+                  <PlayIcon on={heardShare !== null} />
+                  {heardShare === null ? "Listen" : "Pause"}
+                </span>
               </button>
             )}
             {forward ? (
               <button className={main} onClick={forward.go}>{forward.label}</button>
             ) : (
               <button className={main} disabled={state !== "idle"} onClick={record}>
-                {state === "checking" ? "Checking…" : result ? "Recite again" : "Recite"}
+                {state === "checking" ? (
+                  <span className="animate-listening" style={{ animation: "listening 1.2s ease-in-out infinite" }}>Checking…</span>
+                ) : result ? "Recite again" : "Recite"}
               </button>
             )}
           </div>

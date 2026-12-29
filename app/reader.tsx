@@ -285,8 +285,8 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
         onBook={(to) => router.push(`/read/${to}`)}
         beforeChange={holdPlace}
       />
-      <header ref={header} className={`sticky top-0 z-10 bg-ground lg:hidden transition-transform duration-200 ${barHidden && !settings ? "-translate-y-full focus-within:translate-y-0" : ""}`}>
-        <div className="mx-auto max-w-2xl px-4 pt-4">
+      <header ref={header} className={`sticky top-0 z-10 border-b border-deep/10 bg-ground lg:hidden transition-transform duration-200 ${barHidden && !settings ? "-translate-y-full focus-within:translate-y-0" : ""}`}>
+        <div className="mx-auto max-w-md px-4 pt-4">
           <div className="flex items-center justify-between gap-2 pb-2">
             <button
               aria-label={paath.playing ? "Pause" : "Play the whole text from here"}
@@ -372,7 +372,7 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
       </main>
 
       {spoken && !tapped && (
-        <div className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm rounded-3xl bg-card lg:hidden p-2 text-ink shadow-[0_0.25rem_1.5rem_rgb(0_0_0/0.25)]">
+        <div className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm rounded-3xl border border-deep/15 bg-card lg:hidden p-2 text-ink shadow-[0_0.25rem_1.5rem_rgb(0_0_0/0.25)]">
           <div className="flex items-center gap-3">
             <button className="flex min-h-12 items-center gap-2 rounded-full bg-deep px-5 font-medium text-ground" onClick={playOrPause}>
               <PlayIcon on={paath.playing} />{paath.playing ? "Pause" : "Continue"}

@@ -77,7 +77,7 @@ export function WordSheet(props: {
     if (tapped.position === null) sheet.current!.focus({ preventScroll: true });
   }, [tapped]);
 
-  const button = "flex min-h-12 items-center justify-center gap-2 rounded-full px-4 font-medium";
+  const button = "flex min-h-12 items-center justify-center gap-2 rounded-full px-4 font-medium transition active:scale-[0.98]";
   const control = (what: "word" | "slow" | "verse", label: string, look: string) => (
     <button
       className={`${button} ${look}`}
@@ -93,7 +93,7 @@ export function WordSheet(props: {
       tabIndex={-1}
       role="dialog"
       aria-label={word ? `${write(word)}, ${verse.title}` : verse.title}
-      className="fixed inset-x-0 bottom-0 z-20 lg:left-[26rem] mx-auto max-h-[55dvh] max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl bg-card px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink outline-none shadow-[0_-0.5rem_2.5rem_rgb(0_0_0/0.22)]"
+      className="fixed inset-x-0 bottom-0 z-20 lg:left-[26rem] mx-auto max-h-[55dvh] max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl border-t border-deep/20 bg-card px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink outline-none shadow-[0_-0.5rem_2.5rem_rgb(0_0_0/0.22)]"
     >
       <div className="flex items-start justify-between gap-3">
         {word ? (
@@ -101,7 +101,7 @@ export function WordSheet(props: {
         ) : (
           <p className="text-2xl leading-snug font-semibold text-deep">{verse.title}</p>
         )}
-        <button aria-label="Close" className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center pt-0! text-3xl leading-none" onClick={props.onClose}>×</button>
+        <button aria-label="Close" className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full pt-0! text-3xl leading-none hover:bg-deep/8" onClick={props.onClose}>×</button>
       </div>
       {entries.map((e) => (
         <p key={e.word} className="text-lg">
@@ -111,9 +111,9 @@ export function WordSheet(props: {
         </p>
       ))}
       <div className="mt-3 flex flex-wrap gap-2">
-        {word && control("word", "Hear", "bg-deep text-ground")}
-        {word && control("slow", "Slow", "border-2 border-deep text-deep")}
-        {control("verse", "Whole verse", word ? "border-2 border-deep text-deep" : "bg-deep text-ground")}
+        {word && control("word", "Hear", "bg-deep text-ground hover:brightness-110")}
+        {word && control("slow", "Slow", "border-2 border-deep text-deep hover:bg-deep/8")}
+        {control("verse", "Whole verse", word ? "border-2 border-deep text-deep hover:bg-deep/8" : "bg-deep text-ground hover:brightness-110")}
       </div>
       {audio.failed && <p role="alert" className="mt-3 font-medium text-missed">The sound could not play. Check your connection and tap the word again.</p>}
       {whole && (

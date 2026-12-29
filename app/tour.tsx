@@ -142,6 +142,8 @@ function Slides() {
       aria-label="How to use Shloka Tutor"
       className="mx-auto mt-auto mb-0 max-h-[95dvh] w-full max-w-lg overflow-x-hidden overflow-y-auto overscroll-contain rounded-t-3xl bg-card p-0 text-ink backdrop:bg-black/60 sm:mb-auto sm:rounded-3xl"
       onClose={() => save({ toured: true })}
+      // A click on the dialog itself, not on something inside it, is on the backdrop.
+      onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
     >
       <div className="flex items-center justify-between pt-3 pr-2 pl-5">
         <p aria-live="polite" className="text-ink/80">{at + 1} of {slides.length}<span className="sr-only">: {slides[at].title}</span></p>

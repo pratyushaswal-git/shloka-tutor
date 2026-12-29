@@ -61,7 +61,7 @@ export function Ask(props: {
     player.current!.play().catch(() => setError("The answer could not play. You can still read it."));
   }
 
-  const button = "relative min-h-12 w-full overflow-hidden rounded-full border-2 border-deep px-5 font-medium disabled:opacity-60";
+  const button = "relative flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-deep px-5 font-medium transition active:scale-[0.98] disabled:opacity-60";
   return (
     <section aria-label="Ask about this verse" className="space-y-4 rounded-3xl bg-white p-5">
       <div>
@@ -71,11 +71,14 @@ export function Ask(props: {
       {recording ? (
         <button className={`${button} bg-deep text-white`} onClick={stop}>
           <span aria-hidden className="absolute inset-0 origin-left bg-black/30" style={{ animation: `time-left ${MAX_MS}ms linear both` }} />
+          <span aria-hidden className="animate-listening relative -mt-[0.15em] size-2.5 rounded-full bg-white" style={{ animation: "listening 1.2s ease-in-out infinite" }} />
           <span className="relative">Stop and get the answer</span>
         </button>
       ) : (
         <button className={`${button} bg-white text-deep hover:bg-deep/8`} disabled={thinking || props.disabled} onClick={ask}>
-          {thinking ? "Finding the answer…" : reply ? "Ask another question" : "Ask with your voice"}
+          {thinking ? (
+            <span className="animate-listening" style={{ animation: "listening 1.2s ease-in-out infinite" }}>Finding the answer…</span>
+          ) : reply ? "Ask another question" : "Ask with your voice"}
         </button>
       )}
       <div ref={replyBox} aria-live="polite" className="scroll-mb-32 space-y-3 empty:-mt-4">

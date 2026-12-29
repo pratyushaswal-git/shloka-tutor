@@ -11,12 +11,13 @@
   --color-haldi: #f7b917;
   --color-correct: #17633f;
   --color-changed: #8a4b00;
-  --color-missed: #b3122a;
+  --color-missed: var(--missed, #b3122a);
 }
 
 /* The coloured panel stays light on a dark page. */
 [data-book] {
   --card: #fff;
+  --missed: #b3122a;
 }
 /* Each text wears the colour of its own tradition. */
 [data-book="chalisa"] {
@@ -43,6 +44,7 @@
 /* Reading before sunrise or by lamplight: the same colours, turned down. */
 [data-dark] {
   color-scheme: dark;
+  --missed: #ff94a0;
 }
 [data-dark][data-book="chalisa"] {
   --deep: #ffa28f;
