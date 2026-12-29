@@ -98,9 +98,8 @@
 Development goes on locally. Each release is tested, pushed, checked on the live site, and noted in `CHANGELOG.md`.
 - [x] 26 Dec, evening: ten languages, and questions by voice
 - [x] 27 Dec, 8 AM: reading mode with the Chalisa and the Sahasranamam
-- [ ] 28 Dec, morning: the Aditya Hridayam
-- [ ] 28 Dec, evening: playing a whole text with words lit up, and fixes from real phones
-- [ ] In the same release: 11 more Gita shlokas (approved 26 Dec), a left panel for reading on laptops, our own dropdowns, and slides for first-time visitors
+- [x] 28 Dec, morning: the Aditya Hridayam
+- [x] 29 Dec, morning: playing a whole text with words lit up, 11 more Gita shlokas (12 in total), laptop reading panel, custom dropdowns, and slides for first-time visitors
 - [ ] 29 Dec: final touches only (demo video link, last check), then the final submission
 
 ## If time runs short
