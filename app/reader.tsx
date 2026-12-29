@@ -286,12 +286,11 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
         beforeChange={holdPlace}
       />
       <header ref={header} className={`sticky top-0 z-10 bg-ground lg:hidden transition-transform duration-200 ${barHidden && !settings ? "-translate-y-full focus-within:translate-y-0" : ""}`}>
-        <div className="mx-auto max-w-2xl px-4 pt-3">
-          <div className="flex items-center justify-between pb-2">
-            <Mode mode="read" book={id} />
+        <div className="mx-auto max-w-2xl px-4 pt-4">
+          <div className="flex items-center justify-between gap-2 pb-2">
             <button
               aria-label={paath.playing ? "Pause" : "Play the whole text from here"}
-              className="mx-2 ml-auto flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-deep/8 px-4 font-medium"
+              className="flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-deep/8 px-4 font-medium"
               onClick={playOrPause}
             >
               <PlayIcon on={paath.playing} /><span className="max-[359px]:hidden">{paath.playing ? "Pause" : "Play"}</span>
@@ -299,7 +298,7 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
             <button
               aria-expanded={settings}
               aria-label="Text size, letters and page"
-              className={`grid size-12 shrink-0 place-items-center rounded-full pt-0! text-xl font-semibold ${settings ? "bg-deep text-ground" : "bg-deep/8"}`}
+              className={`mr-auto grid size-12 shrink-0 place-items-center rounded-full pt-0! text-xl font-semibold ${settings ? "bg-deep text-ground" : "bg-deep/8"}`}
               onClick={() => {
                 close();
                 setSettings(!settings);
@@ -307,8 +306,9 @@ export function Reader({ id, timings }: { id: Book["id"]; timings: Record<string
             >
               Aa
             </button>
+            <Mode mode="read" book={id} />
           </div>
-          </div>
+        </div>
         {/* Over the text: pushing the page down would count as scrolling, which closes this. */}
         {settings && (
           <div className="absolute inset-x-0 top-full bg-ground shadow-[0_1rem_1.5rem_rgb(0_0_0/0.18)]" onClickCapture={holdPlace} onChangeCapture={holdPlace}>

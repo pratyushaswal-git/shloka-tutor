@@ -10,7 +10,7 @@ export function Mode({ mode, book, panel }: { mode: "learn" | "read"; book: Book
     { id: "read", label: "Read", href: `/read/${findReading(book) ? book : "chalisa"}` },
   ];
   return (
-    <nav aria-label="Mode" className={`flex rounded-full p-1 ${panel ? "bg-black/20" : "bg-deep/8"}`}>
+    <nav aria-label="Mode" className={`flex shrink-0 rounded-full p-1 ${panel ? "bg-black/20" : "bg-deep/8"}`}>
       {pages.map((p) => (
         <Link
           key={p.id}
